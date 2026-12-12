@@ -1,0 +1,34 @@
+Checkov 3.4.12 | parsing errors: 0 | PRs with a parsing error: 0
+PRs analysed: 1185 | agent 994 | human 191
+
+======================================================================
+CHECKOV: share of PRs that add at least one failed check
+======================================================================
+  [matched pool] PRs: agent 161, human 95
+  Checkov adds >=1 failed check: agent 2/161 (1.2%) vs human 1/95 (1.1%) | Fisher p=1.0000 | OR=1.18 (95% CI 0.11-13.22)
+    mean failed checks added minus removed: agent 0.00, human 0.00
+  [all analysed PRs] PRs: agent 994, human 191
+  Checkov adds >=1 failed check: agent 14/994 (1.4%) vs human 4/191 (2.1%) | Fisher p=0.5138 | OR=0.67 (95% CI 0.22-2.05)
+    mean failed checks added minus removed: agent -0.02, human -0.04
+
+Most frequent Checkov checks among added findings (number of PRs):
+  CKV_GHA_7: 18 PRs | The build output cannot be affected by user parameters other than the build entry point and the top-level source location. GitHub Actions workflow_dispatch inputs MUST be empty. 
+  CKV2_GHA_1: 9 PRs | Ensure top-level permissions are not set to write-all
+  CKV_GHA_2: 2 PRs | Ensure run commands are not vulnerable to shell injection
+  CKV_GHA_3: 1 PRs | Suspicious use of curl with secrets
+
+======================================================================
+TOOL COMPARISON (all analysed PRs)
+======================================================================
+  zizmor adds >=1 finding: 270 of 1185 PRs (22.8%)
+  zizmor adds >=1 medium/high: 234 of 1185 PRs (19.7%)
+  Checkov adds >=1 failed check: 18 of 1185 PRs (1.5%)
+  actionlint error count increases: 44 of 1185 PRs (3.7%)
+  zizmor vs Checkov on 'adds a finding': both 14, only zizmor 256, only Checkov 4, neither 911 | agreement 78.1% | Cohen's kappa 0.07
+
+As warning tools for 'PR adds a high-severity zizmor finding' (label), all analysed PRs:
+  Checkov flags the change         precision=0.722 recall=0.059 F1=0.108 | flagged 1.5%
+  actionlint errors increase       precision=0.614 recall=0.122 F1=0.203 | flagged 3.7%
+  warn on every PR                 precision=0.187 recall=1.000 F1=0.316 | flagged 100.0%
+
+Saved to checkov_output.txt and checkov_flags.csv

@@ -1,0 +1,148 @@
+FUNNEL (PRs by group and status):
+group  status              
+agent  file_missing               1
+       gone                      64
+       no_modified_workflow     632
+       ok                      1096
+human  file_missing               1
+       ok                       242
+
+Human-labelled PRs excluded as bot accounts or agent signatures (Tier 3 and agent-signed): 0
+  (BEFORE run: bot PRs are kept on purpose)
+
+Analysed PRs (status ok): 1338 | agent 1096 | human 242
+
+Tier 2 (human edits to workflow files) among analysed agent PRs, where it can be determined:
+         PRs  Tier 2
+agent               
+Copilot  172    40.0
+Cursor    48    19.0
+Devin    218    43.0
+  Not determinable (agent commits under the human's own name): 658 PRs
+
+======================================================================
+RQ2 PRIMARY: matched pool, Tier 2 and bot PRs excluded
+======================================================================
+  PRs: agent 168, human 124
+  M1 share adding >=1 medium/high finding: agent 36/168 (21.4%) vs human 23/124 (18.5%) | Fisher exact p=0.5596 | chi-square p=0.5446 | OR=1.20 (95% CI 0.67-2.15)
+  M2 findings added minus removed: agent median 0.00 (mean 0.48) vs human median 0.00 (mean -0.44) | Mann-Whitney p=0.0076 | A12=0.574
+  M3 findings added per 100 changed lines: agent median 0.00 (mean 4.16) vs human median 0.00 (mean 5.70) | Mann-Whitney p=0.4263 | A12=0.521
+  M7 risk score: agent median 0.00 (mean 1.20) vs human median 0.00 (mean -1.89) | Mann-Whitney p=0.0072 | A12=0.574
+  M8 actionlint errors added: agent median 0.00 (mean 0.10) vs human median 0.00 (mean -0.31) | Mann-Whitney p=0.0074 | A12=0.552
+  Holm-adjusted p-values: M2=0.0362; M3=0.8527; M7=0.0362; M8=0.0362; M1=0.8527
+
+======================================================================
+RQ2 SENSITIVITY A: matched pool, Tier 2 included
+======================================================================
+  PRs: agent 202, human 132
+  M1 share adding >=1 medium/high finding: agent 46/202 (22.8%) vs human 24/132 (18.2%) | Fisher exact p=0.3384 | chi-square p=0.3136 | OR=1.33 (95% CI 0.76-2.30)
+  M2 findings added minus removed: agent median 0.00 (mean 0.39) vs human median 0.00 (mean -0.44) | Mann-Whitney p=0.0039 | A12=0.576
+  M3 findings added per 100 changed lines: agent median 0.00 (mean 4.12) vs human median 0.00 (mean 5.37) | Mann-Whitney p=0.2131 | A12=0.531
+  M7 risk score: agent median 0.00 (mean 1.16) vs human median 0.00 (mean -1.82) | Mann-Whitney p=0.0060 | A12=0.572
+  M8 actionlint errors added: agent median 0.00 (mean 0.12) vs human median 0.00 (mean -0.29) | Mann-Whitney p=0.0047 | A12=0.554
+  Holm-adjusted p-values: M2=0.0197; M3=0.4262; M7=0.0197; M8=0.0197; M1=0.4262
+
+======================================================================
+RQ2 SENSITIVITY B: all analysed PRs (full groups), Tier 2 excluded
+======================================================================
+  PRs: agent 994, human 242
+  M1 share adding >=1 medium/high finding: agent 194/994 (19.5%) vs human 42/242 (17.4%) | Fisher exact p=0.4671 | chi-square p=0.4429 | OR=1.15 (95% CI 0.80-1.67)
+  M2 findings added minus removed: agent median 0.00 (mean 0.31) vs human median 0.00 (mean -0.27) | Mann-Whitney p=0.0052 | A12=0.545
+  M3 findings added per 100 changed lines: agent median 0.00 (mean 6.40) vs human median 0.00 (mean 6.28) | Mann-Whitney p=0.2861 | A12=0.516
+  M7 risk score: agent median 0.00 (mean 1.08) vs human median 0.00 (mean -1.28) | Mann-Whitney p=0.0062 | A12=0.544
+  M8 actionlint errors added: agent median 0.00 (mean -0.15) vs human median 0.00 (mean -0.28) | Mann-Whitney p=0.2080 | A12=0.513
+  Holm-adjusted p-values: M2=0.0258; M3=0.6239; M7=0.0258; M8=0.6239; M1=0.6239
+
+======================================================================
+RQ2 SENSITIVITY C: matched pool, only agents where Tier 2 is determinable
+======================================================================
+  PRs: agent 115, human 89
+  M1 share adding >=1 medium/high finding: agent 25/115 (21.7%) vs human 16/89 (18.0%) | Fisher exact p=0.5980 | chi-square p=0.5061 | OR=1.27 (95% CI 0.63-2.55)
+  M2 findings added minus removed: agent median 0.00 (mean 0.81) vs human median 0.00 (mean -0.19) | Mann-Whitney p=0.0463 | A12=0.565
+  M3 findings added per 100 changed lines: agent median 0.00 (mean 4.42) vs human median 0.00 (mean 5.58) | Mann-Whitney p=0.4129 | A12=0.526
+  M7 risk score: agent median 0.00 (mean 1.47) vs human median 0.00 (mean -1.22) | Mann-Whitney p=0.0510 | A12=0.564
+  M8 actionlint errors added: agent median 0.00 (mean 0.22) vs human median 0.00 (mean -0.21) | Mann-Whitney p=0.0178 | A12=0.556
+  Holm-adjusted p-values: M2=0.1850; M3=0.8257; M7=0.1850; M8=0.0891; M1=0.8257
+
+======================================================================
+RQ2 SENSITIVITY D (matched pool, Tier 2 excluded): ignoring the unpinned-uses rule
+======================================================================
+  PRs: agent 168, human 124
+  M1 (medium/high findings OTHER than unpinned-uses): agent 22/168 (13.1%) vs human 18/124 (14.5%) | Fisher exact p=0.7338 | chi-square p=0.7271 | OR=0.89 (95% CI 0.45-1.74)
+  high-severity findings OTHER than unpinned-uses: agent 11/168 (6.5%) vs human 7/124 (5.6%) | Fisher exact p=0.8102 | chi-square p=0.7513 | OR=1.17 (95% CI 0.44-3.11)
+
+======================================================================
+RQ2 SENSITIVITY D2 (all analysed PRs, Tier 2 excluded): ignoring the unpinned-uses rule
+======================================================================
+  PRs: agent 994, human 242
+  M1 (medium/high findings OTHER than unpinned-uses): agent 111/994 (11.2%) vs human 34/242 (14.0%) | Fisher exact p=0.2207 | chi-square p=0.2114 | OR=0.77 (95% CI 0.51-1.16)
+  high-severity findings OTHER than unpinned-uses: agent 54/994 (5.4%) vs human 11/242 (4.5%) | Fisher exact p=0.7478 | chi-square p=0.5793 | OR=1.21 (95% CI 0.62-2.34)
+
+======================================================================
+RQ1: per-agent results (all analysed PRs, Tier 2 excluded)
+======================================================================
+       group  PRs   any added medium/high added     95% CI high added  median score
+ Claude_Code   32  10 (31.2%)        10 (31.2%) 18.0-48.6% 10 (31.2%)           0.0
+     Copilot  132  35 (26.5%)        28 (21.2%) 15.1-28.9% 25 (18.9%)           0.0
+      Cursor   29  10 (34.5%)         7 (24.1%) 12.2-42.1%  7 (24.1%)           0.0
+       Devin  175  55 (31.4%)        49 (28.0%) 21.9-35.1% 48 (27.4%)           0.0
+       Human  242  48 (19.8%)        42 (17.4%) 13.1-22.6% 36 (14.9%)           0.0
+OpenAI_Codex  626 116 (18.5%)       100 (16.0%) 13.3-19.1% 98 (15.7%)           0.0
+
+Exploratory: each agent vs human on M1 (Holm-adjusted across agents; NOT in the original protocol)
+  Claude_Code   n=  32 M1=31.2% vs human 17.4% | OR=2.16 (95% CI 0.96-4.91) | Fisher p=0.0893 | Holm p=0.3574
+  Copilot       n= 132 M1=21.2% vs human 17.4% | OR=1.28 (95% CI 0.75-2.19) | Fisher p=0.4056 | Holm p=1.0000
+  Cursor        n=  29 M1=24.1% vs human 17.4% | OR=1.52 (95% CI 0.61-3.78) | Fisher p=0.4418 | Holm p=1.0000
+  Devin         n= 175 M1=28.0% vs human 17.4% | OR=1.85 (95% CI 1.16-2.96) | Fisher p=0.0115 | Holm p=0.0576
+  OpenAI_Codex  n= 626 M1=16.0% vs human 17.4% | OR=0.91 (95% CI 0.61-1.34) | Fisher p=0.6105 | Holm p=1.0000
+
+Rule categories added (number of PRs, by group):
+agent_label             Claude_Code  Copilot  Cursor  Devin  Human  OpenAI_Codex  total
+rule                                                                                   
+unpinned-uses                    10       23       7     36     29            85    190
+artipacked                        4        8       4     16     21            33     86
+excessive-permissions             3        6       4     18     16            25     72
+template-injection                0       10       2     15      9            24     60
+self-repository                   1        5       1      5     15            14     41
+cache-poisoning                   2        2       0      6      3             8     21
+adhoc-packages                    1        2       1      2      1             8     15
+dangerous-triggers                0        1       0      3      1             0      5
+superfluous-actions               0        0       0      0      1             4      5
+misfeature                        0        1       0      0      1             3      5
+secrets-inherit                   0        0       0      1      2             1      4
+use-trusted-publishing            0        0       0      2      1             0      3
+
+Rule categories removed (number of PRs, by group):
+agent_label             Claude_Code  Copilot  Cursor  Devin  Human  OpenAI_Codex  total
+rule                                                                                   
+unpinned-uses                     7       10       3      9     29            49    107
+artipacked                        3        5       1      8     16            24     57
+excessive-permissions             1        6       1      9     13            21     51
+template-injection                1        4       2      5      5            20     37
+self-repository                   1        0       2      2      5             9     19
+adhoc-packages                    1        1       0      1      2             5     10
+cache-poisoning                   0        1       0      0      4             5     10
+archived-uses                     1        1       0      1      2             2      7
+use-trusted-publishing            0        1       0      1      3             1      6
+unpinned-images                   0        0       0      1      2             1      4
+superfluous-actions               0        0       0      0      1             1      2
+misfeature                        0        0       0      0      1             1      2
+
+======================================================================
+RULE CATEGORIES (share of PRs adding at least one finding in the category; Tier 2 and bot PRs excluded)
+======================================================================
+  supply chain (unpinned, archived or vulnerable actions, unpi: agent 161/994 (16.2%) vs human 29/242 (12.0%) | Fisher exact p=0.1121 | chi-square p=0.1031 | OR=1.42 (95% CI 0.93-2.17)
+  credential and secret exposure (artipacked, secrets-inherit,: agent 67/994 (6.7%) vs human 23/242 (9.5%) | Fisher exact p=0.1664 | chi-square p=0.1379 | OR=0.69 (95% CI 0.42-1.13)
+  injection (template-injection, github-env): agent 51/994 (5.1%) vs human 9/242 (3.7%) | Fisher exact p=0.4088 | chi-square p=0.3594 | OR=1.40 (95% CI 0.68-2.89)
+  permissions and triggers (excessive-permissions, dangerous-t: agent 60/994 (6.0%) vs human 17/242 (7.0%) | Fisher exact p=0.5545 | chi-square p=0.5683 | OR=0.85 (95% CI 0.49-1.49)
+  other rules: agent 64/994 (6.4%) vs human 18/242 (7.4%) | Fisher exact p=0.5657 | chi-square p=0.5754 | OR=0.86 (95% CI 0.50-1.47)
+
+======================================================================
+RQ3(a): are PRs that add high-severity findings still merged?
+======================================================================
+  merged: PRs adding high-severity 171/224 (76.3%) vs others 842/1012 (83.2%) | Fisher p=0.0208 | OR=0.65 (95% CI 0.46-0.92)
+  agent: merge rate with high-severity added 74.5% (n=188) vs without 83.5% (n=806)
+  human: merge rate with high-severity added 86.1% (n=36) vs without 82.0% (n=206)
+  ignoring unpinned-uses: PRs adding other high-severity findings merged 58/65 (89.2%) vs others 955/1171 (81.6%) | Fisher p=0.1363 | OR=1.87 (95% CI 0.84-4.16)
+
+Saved to analysis_output_before.txt

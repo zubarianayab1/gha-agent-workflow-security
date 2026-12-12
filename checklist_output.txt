@@ -1,0 +1,64 @@
+PRs used: 1185 | agent 994 | human 191 | PRs adding a high-severity finding (label): 222
+
+How often each checklist rule fires (all PRs):
+  R1 wider permissions: fires on 78 PRs | of those, 69 add a high-severity finding
+  R2 new risky trigger (pull_request_target / workflow_run): fires on 3 PRs | of those, 3 add a high-severity finding
+  R3 new action without a pinned commit hash: fires on 112 PRs | of those, 106 add a high-severity finding
+  R4 new event text inside a run script: fires on 10 PRs | of those, 7 add a high-severity finding
+  R5 new 'secrets: inherit': fires on 4 PRs | of those, 0 add a high-severity finding
+
+Temporal split: train = earliest 70% (830 PRs, up to 2025-07-10), test = latest 30% (355 PRs, from 2025-07-10)
+Rules chosen on the training set (max F1 = 0.828 ): R1, R2, R3, R4
+
+RESULTS ON THE TEST SET (rules frozen):
+  positives in test set: 54 of 355 (15.2%)
+  Checklist                          precision=0.933 recall=0.519 F1=0.667 | review effort (share flagged)=8.5%
+  Baseline B1: warn on every PR      precision=0.152 recall=1.000 F1=0.264 | review effort (share flagged)=100.0%
+  Baseline B2: warn on agent PRs     precision=0.152 recall=1.000 F1=0.264 | review effort (share flagged)=100.0%
+  F1 difference (checklist minus best baseline B1): +0.403 | paired bootstrap 95% CI [+0.274, +0.524]
+  H0 'checklist F1 is not higher than the best baseline' is REJECTED (CI lower bound > 0)
+
+SENSITIVITY: all five rules together (no selection)
+  precision=0.933 recall=0.519 F1=0.667 | flagged 8.5%
+SENSITIVITY: label = any medium/high finding added, chosen rules: precision=0.933 recall=0.509 F1=0.659
+
+ABLATION (chronological test set): F1 of each rule alone, and with each chosen rule removed
+  R1 alone: precision=1.000 recall=0.185 F1=0.312
+  R2 alone: precision=0.000 recall=0.000 F1=0.000
+  R3 alone: precision=0.952 recall=0.370 F1=0.533
+  R4 alone: precision=0.500 recall=0.019 F1=0.036
+  R5 alone: precision=0.000 recall=0.000 F1=0.000
+  chosen set (R1, R2, R3, R4): F1=0.667
+  without R1: precision=0.913 recall=0.389 F1=0.545 (change -0.121)
+  without R2: precision=0.933 recall=0.519 F1=0.667 (change +0.000)
+  without R3: precision=0.917 recall=0.204 F1=0.333 (change -0.333)
+  without R4: precision=0.964 recall=0.500 F1=0.659 (change -0.008)
+
+HARDER TEST: label = high-severity finding OTHER than unpinned-uses
+  positives in test set: 16 of 355 | rules chosen on training set: R1, R2, R4
+  Checklist                          precision=0.250 recall=0.188 F1=0.214 | flagged 3.4%
+  Baseline B1: warn on every PR      precision=0.045 recall=1.000 F1=0.086 | flagged 100.0%
+  Baseline B2: warn on agent PRs     precision=0.045 recall=1.000 F1=0.086 | flagged 100.0%
+
+SENSITIVITY: random stratified 70/30 split (test = 355 PRs: agent 298, human 57; positives 53)
+  rules chosen on training set: R1, R2, R3, R4
+  Checklist                          precision=0.886 recall=0.736 F1=0.804 | flagged 12.4%
+  Baseline B1: warn on every PR      precision=0.149 recall=1.000 F1=0.260 | flagged 100.0%
+  Baseline B2: warn on agent PRs     precision=0.148 recall=0.830 F1=0.251 | flagged 83.9%
+  F1 difference vs best baseline B1: +0.544 | paired bootstrap 95% CI [+0.442, +0.631]
+
+ABLATION (random-split test set): F1 of each rule alone, and with each chosen rule removed
+  R1 alone: precision=0.909 recall=0.377 F1=0.533
+  R2 alone: precision=0.000 recall=0.000 F1=0.000
+  R3 alone: precision=0.933 recall=0.528 F1=0.675
+  R4 alone: precision=0.500 recall=0.019 F1=0.036
+  R5 alone: precision=0.000 recall=0.000 F1=0.000
+  chosen set (R1, R2, R3, R4): F1=0.804
+  without R1: precision=0.906 recall=0.547 F1=0.682 (change -0.122)
+  without R2: precision=0.886 recall=0.736 F1=0.804 (change +0.000)
+  without R3: precision=0.875 recall=0.396 F1=0.545 (change -0.259)
+  without R4: precision=0.905 recall=0.717 F1=0.800 (change -0.004)
+  checklist within agent PRs only: precision=0.914 recall=0.727 F1=0.810 (n=298, positives 44)
+  checklist within human PRs only: precision=0.778 recall=0.778 F1=0.778 (n=57, positives 9)
+
+Saved to checklist_output.txt
