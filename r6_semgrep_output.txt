@@ -1,0 +1,85 @@
+REPLICATION OF REFERENCE [18]'S APPROACH (SAST on agent vs human PRs) ON THE WORKFLOW PRs
+==============================================================================
+Engine used: Semgrep, config p/github-actions (Bandit is Python-only; SonarQube and CodeQL not run)
+Method: scan the same before/after workflow files, count findings the PR adds per rule and file.
+
+SELF-CHECK  analysed PRs 1185 (agent 994, human 191) | matched pool agent 161, human 95
+  PRs whose before and after files were both scanned by Semgrep: 1185 of 1185
+  Semgrep rules that fired: 7 distinct; PRs adding at least one Semgrep finding: 172 (14.5%)
+
+PART A: AGENTS VS HUMANS UNDER SEMGREP (OR < 1 = agents add fewer)
+------------------------------------------------------------------------------
+[matched pool] PR adds >= 1 Semgrep finding
+  agent 28/161 (17.4%)  human 9/95 (9.5%)
+  plain OR 2.01 (0.91-4.47) Fisher p=0.098 | MH(repo) 3.96 (1.36-11.49) | repo-bootstrap 1.12-3.86
+[matched pool] PR adds >= 1 Semgrep finding of severity ERROR or WARNING
+  agent 28/161 (17.4%)  human 9/95 (9.5%)
+  plain OR 2.01 (0.91-4.47) Fisher p=0.098 | MH(repo) 3.96 (1.36-11.49) | repo-bootstrap 1.12-3.86
+[matched pool] PR adds >= 1 finding that carries a CWE label
+  agent 28/161 (17.4%)  human 9/95 (9.5%)
+  plain OR 2.01 (0.91-4.47) Fisher p=0.098 | MH(repo) 3.96 (1.36-11.49) | repo-bootstrap 1.12-3.86
+[all analysed PRs] PR adds >= 1 Semgrep finding
+  agent 146/994 (14.7%)  human 26/191 (13.6%)
+  plain OR 1.09 (0.70-1.71) Fisher p=0.822 | MH(repo) 4.48 (1.67-12.03) | repo-bootstrap 0.71-1.88
+[all analysed PRs] PR adds >= 1 Semgrep finding of severity ERROR or WARNING
+  agent 146/994 (14.7%)  human 26/191 (13.6%)
+  plain OR 1.09 (0.70-1.71) Fisher p=0.822 | MH(repo) 4.48 (1.67-12.03) | repo-bootstrap 0.71-1.88
+[all analysed PRs] PR adds >= 1 finding that carries a CWE label
+  agent 146/994 (14.7%)  human 26/191 (13.6%)
+  plain OR 1.09 (0.70-1.71) Fisher p=0.822 | MH(repo) 4.48 (1.67-12.03) | repo-bootstrap 0.71-1.88
+
+Findings added per PR (mean): agents 0.46, humans 0.30
+  Mann-Whitney U p = 0.658
+
+PART B: BY PR SIZE (as [18] did: small focused changes vs larger changes)
+------------------------------------------------------------------------------
+  split at the median of changed workflow lines = 6
+[small, <= median] PR adds >= 1 Semgrep finding
+  agent 18/490 (3.7%)  human 3/104 (2.9%)
+  plain OR 1.28 (0.37-4.44) Fisher p=1.000 | MH(repo) 0.50 (0.02-10.25) | repo-bootstrap 0.44-7.30
+[large, > median] PR adds >= 1 Semgrep finding
+  agent 128/504 (25.4%)  human 23/87 (26.4%)
+  plain OR 0.95 (0.56-1.59) Fisher p=0.894 | MH(repo) 4.66 (1.38-15.71) | repo-bootstrap 0.61-1.58
+
+PART C: WHICH RULES AND CWEs (PRs adding the finding)
+------------------------------------------------------------------------------
+   154 PRs  github-actions-mutable-action-tag  [WARNING]
+    19 PRs  run-shell-injection  [ERROR]
+     4 PRs  secrets-inherit  [ERROR]
+     3 PRs  gha-workflow-env-secret  [WARNING]
+     2 PRs  gha-curl-pipe-shell  [ERROR]
+     1 PRs  pull-request-target-code-checkout  [ERROR]
+     1 PRs  github-script-injection  [ERROR]
+  CWE labels:
+   154 PRs  CWE-1357: Reliance on Insufficiently Trustworthy Component
+   154 PRs  CWE-353: Missing Support for Integrity Check
+    21 PRs  CWE-78: Improper Neutralization of Special Elements used in 
+     4 PRs  CWE-250: Execution with Unnecessary Privileges
+     3 PRs  CWE-732: Incorrect Permission Assignment for Critical Resour
+     1 PRs  CWE-829: Inclusion of Functionality from Untrusted Control S
+     1 PRs  CWE-94: Improper Control of Generation of Code ('Code Inject
+
+PART D: AGREEMENT BETWEEN SEMGREP AND ZIZMOR (same PRs)
+------------------------------------------------------------------------------
+  zizmor adds any finding    both 170 | only zizmor 100 | only Semgrep 2 | agreement 91.4% | kappa 0.72
+  zizmor adds medium/high    both 170 | only zizmor 64 | only Semgrep 2 | agreement 94.4% | kappa 0.80
+
+PART E: SEMGREP AS A PRE-MERGE WARNING ON THE SAME CHRONOLOGICAL TEST SPLIT AS THE CHECKLIST
+------------------------------------------------------------------------------
+  test PRs 355, positives (zizmor high-severity label) 54   [paper: 355 / 54]
+  warning rule                               prec recall     F1  flagged   F1 95% CI
+  Semgrep adds any finding ([18]-style)      1.00   0.74   0.85    11.3%   0.76-0.93
+  Semgrep adds ERROR/WARNING finding         1.00   0.74   0.85    11.3%   0.77-0.92
+  Reference rows from the paper on this split: checklist F1 0.67, warn on every PR 0.26, Checkov 0.13
+
+PART F: SAME TEST WITHOUT THE UNPINNED-TAG RULE (removes the overlap with the zizmor label)
+------------------------------------------------------------------------------
+  scan_findings.csv columns: pr_id, side, file, rule, job, step, severity, n
+  columns used: pr=pr_id rule=rule severity=severity side=side
+  test PRs 355, positives with the no-unpinned label 16   [paper: 16]; all PRs 63 positives
+  warning rule                                   prec recall     F1  flagged   F1 95% CI
+  Semgrep without the unpinned-tag rule          0.88   0.44   0.58     2.3%   0.32-0.80
+  Semgrep with the unpinned-tag rule (as Part E)   0.23   0.56   0.32    11.3%   0.15-0.47
+  Reference rows from the paper on the no-unpinned label: checklist F1 0.21, Checkov 0.36, random forest 0.24
+
+DONE. Send me r6_semgrep_output.txt

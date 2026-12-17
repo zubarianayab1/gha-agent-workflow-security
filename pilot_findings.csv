@@ -1,0 +1,6 @@
+pr_id,side,file,rule,job,step,severity,n
+2619835480,added,.github/workflows/claude.yml,dangerous-triggers,,,high,1
+2619835480,added,.github/workflows/claude.yml,self-repository,claude-code-action,name:Setup pnpm,low,1
+2621891762,added,.github/workflows/dotnetcore.yml,template-injection,build,name:Extract version from tag,high,1
+2621891762,added,.github/workflows/dotnetcore.yml,template-injection,build,name:Write release notes to file,high,1
+2621891762,added,.github/workflows/dotnetcore.yml,template-injection,build,name:Package,informational,1

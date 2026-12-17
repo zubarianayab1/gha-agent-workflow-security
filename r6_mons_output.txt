@@ -1,0 +1,46 @@
+zizmor command: C:\Users\user\AppData\Local\Programs\Python\Python314\Scripts\zizmor.exe
+zizmor version: zizmor 1.33.1
+scan done: ok 995, failed 4
+MONS WORKFLOW-HISTORIES DATASET: MY METHOD ON A SECOND DATASET
+==============================================================================
+Sample: 995 scanned changes (human 595, bot-like 400) from 902 repositories, 2025-07-01 to 2026-03-25
+Method: zizmor offline scan of the file before and after each change, findings added by the change (same as for AIDev)
+
+PART A: HOW OFTEN A CHANGE ADDS A FINDING (bot-like authors vs human authors)
+------------------------------------------------------------------------------
+PR adds >= 1 medium or high finding (M1)
+  bot-like 2/400 (0.5%)  human 77/595 (12.9%)
+  OR 0.03 (0.01-0.14) Fisher p=0.000 | repo-bootstrap 0.01-0.10
+PR adds >= 1 high finding
+  bot-like 0/400 (0.0%)  human 69/595 (11.6%)
+  OR 0.01 (0.00-0.15) Fisher p=0.000 | repo-bootstrap 0.01-0.01
+PR adds >= 1 finding of any severity
+  bot-like 31/400 (7.8%)  human 113/595 (19.0%)
+  OR 0.36 (0.24-0.55) Fisher p=0.000 | repo-bootstrap 0.24-0.53
+  findings added per change (mean): bot-like 0.13, human 0.70
+
+PART B: WHICH RULES (changes adding the finding; AIDev: unpinned-uses 189 PRs, next rule 86)
+------------------------------------------------------------------------------
+    83 changes  artipacked
+    61 changes  unpinned-uses
+    25 changes  excessive-permissions
+    17 changes  template-injection
+    15 changes  self-repository
+     5 changes  adhoc-packages
+     3 changes  cache-poisoning
+     2 changes  github-app
+
+PART C: THE FROZEN CHECKLIST (rules R1-R4 chosen on AIDev, no retraining) ON THIS SAMPLE
+------------------------------------------------------------------------------
+  subset / label                       pos   prec recall     F1  flagged   F1 95% CI
+  all, main label                       69   0.78   0.58   0.67     5.1%   0.56-0.75
+  latest 30%, main label                19   0.75   0.47   0.58     4.0%   0.33-0.76
+  human only, main label                69   0.82   0.58   0.68     8.2%   0.58-0.77
+  bot-like only, main label          no positives
+  all, label without unpinned-uses      14   0.12   0.43   0.18     5.1%   0.07-0.31
+  latest 30%, label w/o unpinned-uses     4   0.08   0.25   0.12     4.0%   0.00-0.36
+  warn on every change, main            69   0.07   1.00   0.13   100.0%
+  warn on every change, no-unpinned     14   0.01   1.00   0.03   100.0%
+  Reference on AIDev: checklist F1 0.67 (chronological), 0.80 (random), 0.21 (no unpinned-uses); warn on every PR 0.26
+
+DONE. Send me r6_mons_output.txt

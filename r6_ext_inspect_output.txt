@@ -1,0 +1,24 @@
+CSV: ext\workflows.csv.gz.gz
+  columns found: repository, commit_hash, author_name, author_email, committed_date, file_path, file_hash, previous_file_hash, git_change_type, valid_yaml, probably_workflow, valid_workflow
+  rows: 4195710 | repositories: 52956
+  change types: {'M': 3759840, 'A': 305341, 'D': 88720, 'R': 41809}
+  usable modifications (M, valid yaml, workflow, both hashes): 3742503, of which bot-like authors: 794101
+  commit dates: 1970-01-01 00:00:01.562876053+00:00 to 1970-01-01 00:00:01.774534952+00:00
+  first rows (no author fields):
+               repository                               commit_hash  committed_date                                 file_path                                                         file_hash                                                previous_file_hash git_change_type  valid_yaml  probably_workflow  valid_workflow
+0  sparklemotion/nokogiri  5b73cf2d958ace35fca75caf0e6a0aa639441e31      1773235335  .github/workflows/generate-ci-images.yml  48788920f0919d463d885a4e6b41861e0003ec2d6393bc28e1eaee34d822c1bf  a9e3f9a4646820a7c0658881864de5cf83d6419622718a254f37d8855be4b044               M        True               True            True
+1  sparklemotion/nokogiri  437e7446229d2609cf1f8ea17ee7b15573b3db53      1773161594  .github/workflows/generate-ci-images.yml  a9e3f9a4646820a7c0658881864de5cf83d6419622718a254f37d8855be4b044  8cadad8970cc92f20a55be3907ea9d65caf1e3f3759bdb45d06343a570388d88               M        True               True            True
+2  sparklemotion/nokogiri  3a1c28c80f273980dfb4a93c6c6e0d0e777a3593      1773074169  .github/workflows/generate-ci-images.yml  8cadad8970cc92f20a55be3907ea9d65caf1e3f3759bdb45d06343a570388d88  b38d126e5090ae05d1085175e822f0af429f64daab2fbfe2341fa9f80556fcc9               M        True               True            True
+
+TAR: ext\workflows.tar.gz.gz
+  member 0: workflows (0 bytes)
+  member 1: workflows/48788920f0919d463d885a4e6b41861e0003ec2d6393bc28e1eaee34d822c1bf (1386 bytes)
+  member 2: workflows/a9e3f9a4646820a7c0658881864de5cf83d6419622718a254f37d8855be4b044 (1386 bytes)
+  member 3: workflows/8cadad8970cc92f20a55be3907ea9d65caf1e3f3759bdb45d06343a570388d88 (1386 bytes)
+  member 4: workflows/b38d126e5090ae05d1085175e822f0af429f64daab2fbfe2341fa9f80556fcc9 (1386 bytes)
+  member 5: workflows/23b7e845894036dedaae4c50a5c89f7e2705d18f4119758f278de926513df2fe (24387 bytes)
+  member 6: workflows/0e42c496bc77f9877b3c10448fc4eaf37949dd07d501d9c431972f9657f72119 (24387 bytes)
+  member 7: workflows/26f3cd2d56e4702f16abed1d980ace521638edc91dbf7bc7d0c71b1e25aeb5ea (24387 bytes)
+  member 8: workflows/bc324033a2e704363db9ec25744af54cff613ba2e04ac0ef0f98468750b4275c (24387 bytes)
+  member 9: workflows/6c485ffd201ae8377b3bd2166dd5a90708a201d110ef09db596ce8eade38ee4b (24387 bytes)
+DONE. Send me r6_ext_inspect_output.txt

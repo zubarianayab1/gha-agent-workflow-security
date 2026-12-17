@@ -1,0 +1,241 @@
+Folder: C:\AIDevV3
+
+FILE: agent_eligible.csv  (223557 bytes)
+  columns: id, agent, state, created_at, merged_at, repo_url, quarter
+  row1: 3212961701 | Claude_Code | closed | 2025-07-08T15:26:38Z |  | https://api.github.com/repos/ruvnet/ruv- | 2025Q3
+  row2: 3214555104 | Claude_Code | closed | 2025-07-09T05:35:26Z | 2025-07-11T05:13:35Z | https://api.github.com/repos/mlflow/mlfl | 2025Q3
+
+FILE: agent_label_evidence.csv  (42036 bytes)
+  columns: pr_id, agent, bot_account, self_sig, evidence
+  row1: 2985471045 | Devin | True | True | True
+  row2: 2884473950 | Devin | True | True | True
+
+FILE: analysis.py  (12527 bytes)
+
+FILE: analysis_before.py  (12490 bytes)
+
+FILE: analysis_output - Copy.txt  (11824 bytes)
+  FUNNEL (PRs by group and status):
+  group  status
+  agent  file_missing               1
+
+FILE: analysis_output.txt  (11824 bytes)
+  FUNNEL (PRs by group and status):
+  group  status
+  agent  file_missing               1
+
+FILE: analysis_output_before.txt  (11880 bytes)
+  FUNNEL (PRs by group and status):
+  group  status
+  agent  file_missing               1
+
+FILE: audit_sample.json  (38992 bytes)
+  list of 50
+  keys: n, rule, sev, who, link, repo, file, job, step, note, doc, ctx, pr_id
+
+FILE: check_overlap.py  (1278 bytes)
+
+FILE: checklist.py  (12160 bytes)
+
+FILE: checklist_output.txt  (4154 bytes)
+  PRs used: 1185 | agent 994 | human 191 | PRs adding a high-severity finding (label): 222
+  
+  How often each checklist rule fires (all PRs):
+
+FILE: checkov_all.json  (8964572 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_analysis.py  (7574 bytes)
+
+FILE: checkov_flags.csv  (18999 bytes)
+  columns: pr_id, checkov_added, checkov_removed
+  row1: 2461046465 | 0 | 0
+  row2: 2884473950 | 0 | 0
+
+FILE: checkov_output.txt  (2229 bytes)
+  Checkov 3.4.12 | parsing errors: 0 | PRs with a parsing error: 0
+  PRs analysed: 1185 | agent 994 | human 191
+  
+
+FILE: checkov_test.json  (2206 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_test.py  (627 bytes)
+
+FILE: count_workflow_prs.py  (1965 bytes)
+
+FILE: diag.py  (891 bytes)
+
+FILE: eligibility.py  (3123 bytes)
+
+FILE: fetch_human_files.py  (4848 bytes)
+
+FILE: flagged_human_prs.csv  (2824 bytes)
+  columns: pr_id, repo, number, user, sigs
+  row1: 2621891762 | milkshakesoftware/PreMailer.Net | 433 | devin-ai-integration[bot] | 
+  row2: 2438830505 | go-vikunja/vikunja | 626 | renovate[bot] | 
+
+FILE: full_scan.py  (7670 bytes)
+
+FILE: generate_audit.py  (6954 bytes)
+
+FILE: human_eligible.csv  (53444 bytes)
+  columns: id, number, repo_url, created_at, has_workflow, workflow_files, status, sts, has_mod, merged_at, quarter
+  row1: 2258529271 | 39 | https://api.github.com/repos/vlm-run/vlm | 2025-01-02T22:58:53Z | 1 | .github/workflows/python-publish.yml|mod | ok | {'modified'} | True | 2025-01-03T20:09:28Z | 2025Q1
+  row2: 2260802549 | 46 | https://api.github.com/repos/vlm-run/vlm | 2025-01-05T16:12:31Z | 1 | .github/workflows/ci.yml|modified | ok | {'modified'} | True | 2025-01-05T16:15:00Z | 2025Q1
+
+FILE: human_pr_files.csv  (419583 bytes)
+  columns: id, number, repo_url, created_at, has_workflow, workflow_files, status
+  row1: 2257382623 | 2526 | https://api.github.com/repos/promptfoo/p | 2025-01-02T05:26:01Z | 0 |  | ok
+  row2: 2257424685 | 1836 | https://api.github.com/repos/crewAIInc/c | 2025-01-02T06:30:47Z | 0 |  | ok
+
+FILE: human_pull_request.parquet  (4387171 bytes)
+
+FILE: inspect_authors.py  (925 bytes)
+
+FILE: inspect_files.py  (287 bytes)
+
+FILE: manual_audit_results.txt  (1109 bytes)
+  1:artipacked:Y
+  2:artipacked:Y
+  3:excessive-permissions:Y
+
+FILE: pilot_findings.csv  (555 bytes)
+  columns: pr_id, side, file, rule, job, step, severity, n
+  row1: 2619835480 | added | .github/workflows/claude.yml | dangerous-triggers |  |  | high | 1
+  row2: 2619835480 | added | .github/workflows/claude.yml | self-repository | claude-code-action | name:Setup pnpm | low | 1
+
+FILE: pilot_results.csv  (890 bytes)
+  columns: pr_id, group, agent, repo, number, status, files_scanned, added, removed, high_added, score, delta_actionlint
+  row1: 3225283010 | agent | Cursor | jdx/mise | 5593 | no_modified_workflow |  |  |  |  |  | 
+  row2: 3181733090 | agent | Copilot | manekinekko/angular-web-bluetooth | 95 | ok | 1.0 | 0.0 | 0.0 | 0.0 | 0.0 | -2.0
+
+FILE: pilot_scan.py  (10326 bytes)
+
+FILE: pr_commit_details.parquet  (485214032 bytes)
+
+FILE: pull_request.parquet  (16855612 bytes)
+
+FILE: r6_inspect.py  (2497 bytes)
+
+FILE: run_checkov.py  (4397 bytes)
+
+FILE: scan_findings.csv  (310239 bytes)
+  columns: pr_id, side, file, rule, job, step, severity, n
+  row1: 2621891762 | added | .github/workflows/dotnetcore.yml | template-injection | build | name:Extract version from tag | high | 1
+  row2: 2621891762 | added | .github/workflows/dotnetcore.yml | template-injection | build | name:Write release notes to file | high | 1
+
+FILE: scan_results.csv  (215008 bytes)
+  columns: pr_id, group, agent, repo, number, quarter, created_at, merged, matched, status, files_scanned, lines_changed, added, removed, high_added, medium_added, score, delta_actionlint
+  row1: 2985471045 | agent | Devin | liam-hq/liam | 1304 | 2025Q2 | 2025-04-10T12:15:18Z | 1 | 1 | ok | 1 | 3 | 0 | 0 | 0 | 0 | 0 | 0
+  row2: 3044978455 | agent | Devin | liam-hq/liam | 1599 | 2025Q2 | 2025-05-07T07:26:33Z | 1 | 1 | no_modified_workflow
+
+FILE: scantest.py  (868 bytes)
+
+FILE: tier2.py  (2185 bytes)
+
+FILE: tier2_flags.csv  (70353 bytes)
+  columns: pr_id, agent, n_workflow_commits, n_human_commits, determinable, tier2
+  row1: 2756921963 | Devin | 2 | 0 | 1 | 0.0
+  row2: 2759596477 | Devin | 1 | 0 | 1 | 0.0
+
+FILE: validate_labels.py  (6120 bytes)
+
+FILE: checkov_out\chunk_000.json  (51694 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_out\chunk_001.json  (32425 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_out\chunk_002.json  (57044 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_out\chunk_003.json  (27311 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_out\chunk_004.json  (73799 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_out\chunk_005.json  (72131 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_out\chunk_006.json  (38234 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_out\chunk_007.json  (52553 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_out\chunk_008.json  (35129 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_out\chunk_009.json  (38105 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_out\chunk_010.json  (36241 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_out\chunk_011.json  (47926 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_out\chunk_012.json  (32205 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_out\chunk_013.json  (41102 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_out\chunk_014.json  (37880 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_out\chunk_015.json  (25386 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_out\chunk_016.json  (32170 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_out\chunk_017.json  (27387 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_out\chunk_018.json  (19891 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_out\chunk_019.json  (76479 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_out\chunk_020.json  (28029 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_out\chunk_021.json  (40267 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_out\chunk_022.json  (54634 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_out\chunk_023.json  (47558 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_out\chunk_024.json  (39273 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_out\chunk_025.json  (42705 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_out\chunk_026.json  (34957 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_out\chunk_027.json  (36901 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_out\chunk_028.json  (51962 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_out\chunk_029.json  (35135 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_out\chunk_030.json  (53193 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_out\chunk_031.json  (34869 bytes)
+  keys: check_type, results, summary
+
+FILE: checkov_out\chunk_032.json  (4474 bytes)
+  keys: check_type, results, summary

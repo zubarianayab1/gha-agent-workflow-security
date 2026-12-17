@@ -1,0 +1,640 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Manual check of 50 findings</title>
+<style>body{font-family:Arial,sans-serif;max-width:900px;margin:20px auto;padding:0 12px}
+.card{border:1px solid #bbb;border-radius:6px;padding:10px 14px;margin:14px 0}
+pre{background:#f4f4f4;padding:8px;overflow:auto;white-space:pre-wrap} .sev{color:#a00;font-weight:normal}
+.note{font-size:14px;color:#333} label{margin-right:18px} button{font-size:16px;padding:8px 16px}
+#out{width:100%;height:120px}</style></head><body>
+<h2>Manual check of 50 findings</h2>
+<p>For each card: open the PR link, look at the YAML shown, and decide whether the warning describes a real issue. Take your time; this is the validity check for the scanner.</p>
+<div class="card"><h3>#1 &nbsp; artipacked <span class="sev">(medium)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/MontrealAI/AGI-Alpha-Agent-v0/pull/2957/files" target="_blank">MontrealAI/AGI-Alpha-Agent-v0 #2957</a> &nbsp; <b>Author:</b> OpenAI_Codex<br>
+<b>File:</b> .github/workflows/ci.yml &nbsp; <b>Job:</b> windows-smoke &nbsp; <b>Step:</b> uses:actions/checkout</p>
+<pre>uses: actions/checkout@v4
+</pre>
+<p class="note"><b>What to check:</b> A checkout step does not set &#x27;persist-credentials: false&#x27;, so the repository token may stay on disk and leak through uploaded artifacts. Mark REAL if the checkout step has no persist-credentials: false. <a href="https://docs.zizmor.sh/audits/#artipacked" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q1" value="Y"> Real issue</label>
+<label><input type="radio" name="q1" value="N"> False alarm</label>
+<label><input type="radio" name="q1" value="?"> Can't tell</label></div><div class="card"><h3>#2 &nbsp; artipacked <span class="sev">(medium)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/langfuse/langfuse-docs/pull/1710/files" target="_blank">langfuse/langfuse-docs #1710</a> &nbsp; <b>Author:</b> Cursor<br>
+<b>File:</b> .github/workflows/ci.yml &nbsp; <b>Job:</b> check-notebook-docs-sync &nbsp; <b>Step:</b> name:Checkout code</p>
+<pre>name: Checkout code
+uses: actions/checkout@v4
+</pre>
+<p class="note"><b>What to check:</b> A checkout step does not set &#x27;persist-credentials: false&#x27;, so the repository token may stay on disk and leak through uploaded artifacts. Mark REAL if the checkout step has no persist-credentials: false. <a href="https://docs.zizmor.sh/audits/#artipacked" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q2" value="Y"> Real issue</label>
+<label><input type="radio" name="q2" value="N"> False alarm</label>
+<label><input type="radio" name="q2" value="?"> Can't tell</label></div><div class="card"><h3>#3 &nbsp; excessive-permissions <span class="sev">(medium)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/ruvnet/claude-flow/pull/149/files" target="_blank">ruvnet/claude-flow #149</a> &nbsp; <b>Author:</b> Claude_Code<br>
+<b>File:</b> .github/workflows/ci.yml &nbsp; <b>Job:</b> docs &nbsp; <b>Step:</b> (none)</p>
+<pre>name: Documentation &amp; Examples
+runs-on: ubuntu-latest
+</pre>
+<p class="note"><b>What to check:</b> The job or workflow has no explicit &#x27;permissions:&#x27; block, or grants broad permissions such as write-all. Mark REAL if permissions are missing or broad. <a href="https://docs.zizmor.sh/audits/#excessive-permissions" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q3" value="Y"> Real issue</label>
+<label><input type="radio" name="q3" value="N"> False alarm</label>
+<label><input type="radio" name="q3" value="?"> Can't tell</label></div><div class="card"><h3>#4 &nbsp; self-repository <span class="sev">(low)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/mlflow/mlflow/pull/15936/files" target="_blank">mlflow/mlflow #15936</a> &nbsp; <b>Author:</b> Copilot<br>
+<b>File:</b> .github/workflows/master.yml &nbsp; <b>Job:</b> flavors &nbsp; <b>Step:</b> uses:./.github/actions/checkout</p>
+<pre>uses: ./.github/actions/checkout
+</pre>
+<p class="note"><b>What to check:</b> See the zizmor documentation for this rule (link on the card). Mark REAL only if the described situation is really present. <a href="https://docs.zizmor.sh/audits/#self-repository" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q4" value="Y"> Real issue</label>
+<label><input type="radio" name="q4" value="N"> False alarm</label>
+<label><input type="radio" name="q4" value="?"> Can't tell</label></div><div class="card"><h3>#5 &nbsp; template-injection <span class="sev">(high)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/airbytehq/airbyte/pull/52575/files" target="_blank">airbytehq/airbyte #52575</a> &nbsp; <b>Author:</b> Devin<br>
+<b>File:</b> .github/workflows/bump-version-command.yml &nbsp; <b>Job:</b> bump-version &nbsp; <b>Step:</b> name:Log changelog source</p>
+<pre>name: Log changelog source
+run: &quot;if [ -n \&quot;${{ github.event.inputs.changelog }}\&quot; ]; then\n  echo \&quot;Using user-provided\
+  \ changelog: ${{ github.event.inputs.changelog }}\&quot;\nelse\n  echo \&quot;Using PR title\
+  \ as changelog: ${{ steps.job-vars.outputs.pr_title }}\&quot;\nfi\n&quot;
+</pre>
+<p class="note"><b>What to check:</b> A run script contains a ${{ ... }} expression built from data that an outsider can control (PR title, branch name, issue text, comment, and so on). Mark REAL if such an expression is inside a run: script. <a href="https://docs.zizmor.sh/audits/#template-injection" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q5" value="Y"> Real issue</label>
+<label><input type="radio" name="q5" value="N"> False alarm</label>
+<label><input type="radio" name="q5" value="?"> Can't tell</label></div><div class="card"><h3>#6 &nbsp; excessive-permissions <span class="sev">(medium)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/stanford-crfm/levanter/pull/1053/files" target="_blank">stanford-crfm/levanter #1053</a> &nbsp; <b>Author:</b> OpenAI_Codex<br>
+<b>File:</b> .github/workflows/run_pre_commit.yaml &nbsp; <b>Job:</b> pre_commit &nbsp; <b>Step:</b> (none)</p>
+<pre>if: github.event_name == &#x27;push&#x27; || (github.event_name == &#x27;pull_request&#x27; &amp;&amp; github.event.pull_request.head.repo.full_name
+  != github.repository)
+runs-on: ubuntu-latest
+strategy:
+  matrix:
+    python-version:
+    - &#x27;3.10&#x27;
+    jax-version:
+    - 0.5.2
+</pre>
+<p class="note"><b>What to check:</b> The job or workflow has no explicit &#x27;permissions:&#x27; block, or grants broad permissions such as write-all. Mark REAL if permissions are missing or broad. <a href="https://docs.zizmor.sh/audits/#excessive-permissions" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q6" value="Y"> Real issue</label>
+<label><input type="radio" name="q6" value="N"> False alarm</label>
+<label><input type="radio" name="q6" value="?"> Can't tell</label></div><div class="card"><h3>#7 &nbsp; unpinned-uses <span class="sev">(high)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/eplatonoff/pilorama/pull/78/files" target="_blank">eplatonoff/pilorama #78</a> &nbsp; <b>Author:</b> OpenAI_Codex<br>
+<b>File:</b> .github/workflows/build.yml &nbsp; <b>Job:</b> windows &nbsp; <b>Step:</b> uses:ilammy/msvc-dev-cmd</p>
+<pre>uses: ilammy/msvc-dev-cmd@v1
+</pre>
+<p class="note"><b>What to check:</b> The action is referenced by a tag or branch (for example @v4 or @main), not by a full 40-character commit hash. Mark REAL if the &#x27;uses&#x27; line has no 40-character hash. <a href="https://docs.zizmor.sh/audits/#unpinned-uses" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q7" value="Y"> Real issue</label>
+<label><input type="radio" name="q7" value="N"> False alarm</label>
+<label><input type="radio" name="q7" value="?"> Can't tell</label></div><div class="card"><h3>#8 &nbsp; excessive-permissions <span class="sev">(medium)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/cloudposse/atmos/pull/966/files" target="_blank">cloudposse/atmos #966</a> &nbsp; <b>Author:</b> Human<br>
+<b>File:</b> .github/workflows/test.yml &nbsp; <b>Job:</b> verify-schema-checksums &nbsp; <b>Step:</b> (none)</p>
+<pre>name: Check Atmos Schema Checksums Match
+runs-on: ubuntu-latest
+</pre>
+<p class="note"><b>What to check:</b> The job or workflow has no explicit &#x27;permissions:&#x27; block, or grants broad permissions such as write-all. Mark REAL if permissions are missing or broad. <a href="https://docs.zizmor.sh/audits/#excessive-permissions" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q8" value="Y"> Real issue</label>
+<label><input type="radio" name="q8" value="N"> False alarm</label>
+<label><input type="radio" name="q8" value="?"> Can't tell</label></div><div class="card"><h3>#9 &nbsp; artipacked <span class="sev">(medium)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/retrage/svc-hook/pull/27/files" target="_blank">retrage/svc-hook #27</a> &nbsp; <b>Author:</b> OpenAI_Codex<br>
+<b>File:</b> .github/workflows/build.yaml &nbsp; <b>Job:</b> build &nbsp; <b>Step:</b> name:Code checkout</p>
+<pre>name: Code checkout
+uses: actions/checkout@v4
+with:
+  fetch-depth: 0
+</pre>
+<p class="note"><b>What to check:</b> A checkout step does not set &#x27;persist-credentials: false&#x27;, so the repository token may stay on disk and leak through uploaded artifacts. Mark REAL if the checkout step has no persist-credentials: false. <a href="https://docs.zizmor.sh/audits/#artipacked" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q9" value="Y"> Real issue</label>
+<label><input type="radio" name="q9" value="N"> False alarm</label>
+<label><input type="radio" name="q9" value="?"> Can't tell</label></div><div class="card"><h3>#10 &nbsp; template-injection <span class="sev">(informational)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/team-mirai/policy/pull/2071/files" target="_blank">team-mirai/policy #2071</a> &nbsp; <b>Author:</b> Devin<br>
+<b>File:</b> .github/workflows/slack-notification-on-merge.yml &nbsp; <b>Job:</b> notify-slack &nbsp; <b>Step:</b> name:Send Slack notification</p>
+<pre>name: Send Slack notification
+run: &quot;curl -X POST -H &#x27;Content-type: application/json&#x27; \\\n  --data \&quot;{\n    \\\&quot;\
+  text\\\&quot;: \\\&quot;政策提案がマニフェストに取り込まれました\U0001F389\\\\n\\\\n&lt;${{ github.event.pull_request.html_url\
+  \ }}|${{ github.event.pull_request.title }}&gt;\\\\n提案者: ${{ github.event.pull_request.user.login\
+  \ }}\\\\n対応者: ${{ github.event.pull_request.merged_by.login }}\\\\n変更ファイル: ${{ steps.get-pr-info.outputs.changed_files\
+  \ }}\\\\nラベル: ${{ steps.get-pr-info.outputs.labels }}\\\&quot;\n  }\&quot; \\\n  ${{ secrets.SLACK_WEBHOOK_URL_01\
+  \ }}\n&quot;
+</pre>
+<p class="note"><b>What to check:</b> A run script contains a ${{ ... }} expression built from data that an outsider can control (PR title, branch name, issue text, comment, and so on). Mark REAL if such an expression is inside a run: script. <a href="https://docs.zizmor.sh/audits/#template-injection" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q10" value="Y"> Real issue</label>
+<label><input type="radio" name="q10" value="N"> False alarm</label>
+<label><input type="radio" name="q10" value="?"> Can't tell</label></div><div class="card"><h3>#11 &nbsp; template-injection <span class="sev">(informational)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/dotnet/aspire/pull/9439/files" target="_blank">dotnet/aspire #9439</a> &nbsp; <b>Author:</b> Copilot<br>
+<b>File:</b> .github/workflows/tests-outerloop.yml &nbsp; <b>Job:</b> run_tests &nbsp; <b>Step:</b> name:Generate test results summary</p>
+<pre>name: Generate test results summary
+if: always()
+env:
+  CI: false
+shell: pwsh
+run: &quot;if (Test-Path \&quot;${{ github.workspace }}/artifacts/TestResults\&quot;) {\n  &amp; ${{\
+  \ env.DOTNET_SCRIPT }} run --project \&quot;${{ github.workspace }}/tools/GenerateTestSummary/GenerateTestSummary.csproj\&quot;\
+  \ -- \&quot;${{ github.workspace }}/artifacts/TestResults\&quot; -u \&quot;${{ steps.upload-logs.outputs.artifact-url\
+  \ }}\&quot;\n}\n&quot;
+</pre>
+<p class="note"><b>What to check:</b> A run script contains a ${{ ... }} expression built from data that an outsider can control (PR title, branch name, issue text, comment, and so on). Mark REAL if such an expression is inside a run: script. <a href="https://docs.zizmor.sh/audits/#template-injection" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q11" value="Y"> Real issue</label>
+<label><input type="radio" name="q11" value="N"> False alarm</label>
+<label><input type="radio" name="q11" value="?"> Can't tell</label></div><div class="card"><h3>#12 &nbsp; self-repository <span class="sev">(low)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/MontrealAI/AGI-Alpha-Agent-v0/pull/3340/files" target="_blank">MontrealAI/AGI-Alpha-Agent-v0 #3340</a> &nbsp; <b>Author:</b> OpenAI_Codex<br>
+<b>File:</b> .github/workflows/ci.yml &nbsp; <b>Job:</b> docs-check &nbsp; <b>Step:</b> uses:./.github/actions/ensure-owner</p>
+<pre>uses: ./.github/actions/ensure-owner
+</pre>
+<p class="note"><b>What to check:</b> See the zizmor documentation for this rule (link on the card). Mark REAL only if the described situation is really present. <a href="https://docs.zizmor.sh/audits/#self-repository" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q12" value="Y"> Real issue</label>
+<label><input type="radio" name="q12" value="N"> False alarm</label>
+<label><input type="radio" name="q12" value="?"> Can't tell</label></div><div class="card"><h3>#13 &nbsp; template-injection <span class="sev">(high)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/MontrealAI/AGI-Alpha-Agent-v0/pull/3253/files" target="_blank">MontrealAI/AGI-Alpha-Agent-v0 #3253</a> &nbsp; <b>Author:</b> OpenAI_Codex<br>
+<b>File:</b> .github/workflows/ci.yml &nbsp; <b>Job:</b> docs-check &nbsp; <b>Step:</b> name:Check dispatch token</p>
+<pre>name: Check dispatch token
+if: github.actor != github.repository_owner
+run: &quot;if [ \&quot;${{ github.event.inputs.run_token }}\&quot; != \&quot;${{ secrets.DISPATCH_TOKEN\
+  \ }}\&quot; ]; then\n  echo \&quot;Unauthorized\&quot;\n  exit 1\nfi\n&quot;
+</pre>
+<p class="note"><b>What to check:</b> A run script contains a ${{ ... }} expression built from data that an outsider can control (PR title, branch name, issue text, comment, and so on). Mark REAL if such an expression is inside a run: script. <a href="https://docs.zizmor.sh/audits/#template-injection" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q13" value="Y"> Real issue</label>
+<label><input type="radio" name="q13" value="N"> False alarm</label>
+<label><input type="radio" name="q13" value="?"> Can't tell</label></div><div class="card"><h3>#14 &nbsp; artipacked <span class="sev">(medium)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/MontrealAI/AGI-Alpha-Agent-v0/pull/2957/files" target="_blank">MontrealAI/AGI-Alpha-Agent-v0 #2957</a> &nbsp; <b>Author:</b> OpenAI_Codex<br>
+<b>File:</b> .github/workflows/ci.yml &nbsp; <b>Job:</b> tests &nbsp; <b>Step:</b> uses:actions/checkout</p>
+<pre>uses: actions/checkout@v4
+</pre>
+<p class="note"><b>What to check:</b> A checkout step does not set &#x27;persist-credentials: false&#x27;, so the repository token may stay on disk and leak through uploaded artifacts. Mark REAL if the checkout step has no persist-credentials: false. <a href="https://docs.zizmor.sh/audits/#artipacked" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q14" value="Y"> Real issue</label>
+<label><input type="radio" name="q14" value="N"> False alarm</label>
+<label><input type="radio" name="q14" value="?"> Can't tell</label></div><div class="card"><h3>#15 &nbsp; artipacked <span class="sev">(medium)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/OneKeyHQ/app-monorepo/pull/6480/files" target="_blank">OneKeyHQ/app-monorepo #6480</a> &nbsp; <b>Author:</b> Human<br>
+<b>File:</b> .github/workflows/release-android.yml &nbsp; <b>Job:</b> release-android &nbsp; <b>Step:</b> name:Checkout Source Code</p>
+<pre>name: Checkout Source Code
+uses: actions/checkout@v3
+with:
+  lfs: true
+</pre>
+<p class="note"><b>What to check:</b> A checkout step does not set &#x27;persist-credentials: false&#x27;, so the repository token may stay on disk and leak through uploaded artifacts. Mark REAL if the checkout step has no persist-credentials: false. <a href="https://docs.zizmor.sh/audits/#artipacked" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q15" value="Y"> Real issue</label>
+<label><input type="radio" name="q15" value="N"> False alarm</label>
+<label><input type="radio" name="q15" value="?"> Can't tell</label></div><div class="card"><h3>#16 &nbsp; template-injection <span class="sev">(high)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/airbytehq/PyAirbyte/pull/590/files" target="_blank">airbytehq/PyAirbyte #590</a> &nbsp; <b>Author:</b> Devin<br>
+<b>File:</b> .github/workflows/poetry-lock-command.yml &nbsp; <b>Job:</b> uv-lock-on-demand &nbsp; <b>Step:</b> name:Get PR info</p>
+<pre>name: Get PR info
+id: pr-info
+run: &#x27;PR_JSON=$(gh api repos/${{ github.repository }}/pulls/${{ github.event.inputs.pr
+  }})
+
+  echo &quot;::set-output name=repo::$(echo &quot;$PR_JSON&quot; | jq -r .head.repo.full_name)&quot;
+
+  echo &quot;::set-output name=branch::$(echo &quot;$PR_JSON&quot; | jq -r .head.ref)&quot;
+
+  &#x27;
+env:
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+shell: bash
+</pre>
+<p class="note"><b>What to check:</b> A run script contains a ${{ ... }} expression built from data that an outsider can control (PR title, branch name, issue text, comment, and so on). Mark REAL if such an expression is inside a run: script. <a href="https://docs.zizmor.sh/audits/#template-injection" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q16" value="Y"> Real issue</label>
+<label><input type="radio" name="q16" value="N"> False alarm</label>
+<label><input type="radio" name="q16" value="?"> Can't tell</label></div><div class="card"><h3>#17 &nbsp; excessive-permissions <span class="sev">(medium)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/oven-sh/bun/pull/20120/files" target="_blank">oven-sh/bun #20120</a> &nbsp; <b>Author:</b> OpenAI_Codex<br>
+<b>File:</b> .github/workflows/release.yml &nbsp; <b>Job:</b> codesign-windows &nbsp; <b>Step:</b> (none)</p>
+<pre>name: Codesign Windows
+runs-on: windows-latest
+if: ${{ github.repository_owner == &#x27;oven-sh&#x27; }}
+</pre>
+<p class="note"><b>What to check:</b> The job or workflow has no explicit &#x27;permissions:&#x27; block, or grants broad permissions such as write-all. Mark REAL if permissions are missing or broad. <a href="https://docs.zizmor.sh/audits/#excessive-permissions" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q17" value="Y"> Real issue</label>
+<label><input type="radio" name="q17" value="N"> False alarm</label>
+<label><input type="radio" name="q17" value="?"> Can't tell</label></div><div class="card"><h3>#18 &nbsp; self-repository <span class="sev">(low)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/go-vikunja/vikunja/pull/774/files" target="_blank">go-vikunja/vikunja #774</a> &nbsp; <b>Author:</b> Human<br>
+<b>File:</b> .github/workflows/test.yml &nbsp; <b>Job:</b> build-frontend &nbsp; <b>Step:</b> uses:./.github/actions/setup-frontend</p>
+<pre>uses: ./.github/actions/setup-frontend
+</pre>
+<p class="note"><b>What to check:</b> See the zizmor documentation for this rule (link on the card). Mark REAL only if the described situation is really present. <a href="https://docs.zizmor.sh/audits/#self-repository" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q18" value="Y"> Real issue</label>
+<label><input type="radio" name="q18" value="N"> False alarm</label>
+<label><input type="radio" name="q18" value="?"> Can't tell</label></div><div class="card"><h3>#19 &nbsp; unpinned-uses <span class="sev">(high)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/MontrealAI/AGI-Alpha-Agent-v0/pull/3220/files" target="_blank">MontrealAI/AGI-Alpha-Agent-v0 #3220</a> &nbsp; <b>Author:</b> OpenAI_Codex<br>
+<b>File:</b> .github/workflows/build-and-test.yml &nbsp; <b>Job:</b> build-test &nbsp; <b>Step:</b> name:Set up Python</p>
+<pre>name: Set up Python
+uses: actions/setup-python@v5
+with:
+  python-version: ${{ matrix.python-version }}
+  cache: pip
+</pre>
+<p class="note"><b>What to check:</b> The action is referenced by a tag or branch (for example @v4 or @main), not by a full 40-character commit hash. Mark REAL if the &#x27;uses&#x27; line has no 40-character hash. <a href="https://docs.zizmor.sh/audits/#unpinned-uses" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q19" value="Y"> Real issue</label>
+<label><input type="radio" name="q19" value="N"> False alarm</label>
+<label><input type="radio" name="q19" value="?"> Can't tell</label></div><div class="card"><h3>#20 &nbsp; unpinned-uses <span class="sev">(high)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/barter-rs/barter-rs/pull/169/files" target="_blank">barter-rs/barter-rs #169</a> &nbsp; <b>Author:</b> Human<br>
+<b>File:</b> .github/workflows/ci.yml &nbsp; <b>Job:</b> lints &nbsp; <b>Step:</b> name:Checkout repository</p>
+<pre>name: Checkout repository
+uses: actions/checkout@v4
+</pre>
+<p class="note"><b>What to check:</b> The action is referenced by a tag or branch (for example @v4 or @main), not by a full 40-character commit hash. Mark REAL if the &#x27;uses&#x27; line has no 40-character hash. <a href="https://docs.zizmor.sh/audits/#unpinned-uses" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q20" value="Y"> Real issue</label>
+<label><input type="radio" name="q20" value="N"> False alarm</label>
+<label><input type="radio" name="q20" value="?"> Can't tell</label></div><div class="card"><h3>#21 &nbsp; template-injection <span class="sev">(informational)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/team-mirai/policy/pull/2236/files" target="_blank">team-mirai/policy #2236</a> &nbsp; <b>Author:</b> Devin<br>
+<b>File:</b> .github/workflows/slack-notification-on-merge.yml &nbsp; <b>Job:</b> notify-slack &nbsp; <b>Step:</b> name:Send Slack notification to second channel</p>
+<pre>name: Send Slack notification to second channel
+run: &quot;curl -X POST -H &#x27;Content-type: application/json&#x27; \\\n  --data \&quot;{\n    \\\&quot;\
+  text\\\&quot;: \\\&quot;${{ steps.message-template.outputs.message }}\\\\n\\\\n*&lt;${{ github.event.pull_request.html_url\
+  \ }}|${{ github.event.pull_request.title }}&gt;*\\\\n* 提案者: ${{ github.event.pull_request.user.login\
+  \ }}\\\\n* 対応者: ${{ steps.message-template.outputs.handler }}\\\\n* 変更ファイル: ${{\
+  \ steps.get-pr-info.outputs.changed_files }}\\\\n* ラベル: ${{ steps.get-pr-info.outputs.labels\
+  \ }}\\\&quot;\n  }\&quot; \\\n  ${{ secrets.SLACK_WEBHOOK_URL_02 }}\n&quot;
+</pre>
+<p class="note"><b>What to check:</b> A run script contains a ${{ ... }} expression built from data that an outsider can control (PR title, branch name, issue text, comment, and so on). Mark REAL if such an expression is inside a run: script. <a href="https://docs.zizmor.sh/audits/#template-injection" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q21" value="Y"> Real issue</label>
+<label><input type="radio" name="q21" value="N"> False alarm</label>
+<label><input type="radio" name="q21" value="?"> Can't tell</label></div><div class="card"><h3>#22 &nbsp; artipacked <span class="sev">(medium)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/whitphx/stlite/pull/1243/files" target="_blank">whitphx/stlite #1243</a> &nbsp; <b>Author:</b> Human<br>
+<b>File:</b> .github/workflows/main.yml &nbsp; <b>Job:</b> build-browser &nbsp; <b>Step:</b> uses:actions/checkout</p>
+<pre>uses: actions/checkout@v4
+with:
+  submodules: true
+</pre>
+<p class="note"><b>What to check:</b> A checkout step does not set &#x27;persist-credentials: false&#x27;, so the repository token may stay on disk and leak through uploaded artifacts. Mark REAL if the checkout step has no persist-credentials: false. <a href="https://docs.zizmor.sh/audits/#artipacked" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q22" value="Y"> Real issue</label>
+<label><input type="radio" name="q22" value="N"> False alarm</label>
+<label><input type="radio" name="q22" value="?"> Can't tell</label></div><div class="card"><h3>#23 &nbsp; excessive-permissions <span class="sev">(medium)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/vectordotdev/vector/pull/23345/files" target="_blank">vectordotdev/vector #23345</a> &nbsp; <b>Author:</b> OpenAI_Codex<br>
+<b>File:</b> .github/workflows/test.yml &nbsp; <b>Job:</b> checks-non-code &nbsp; <b>Step:</b> (none)</p>
+<pre>name: ${{ matrix.job_name }}
+runs-on: ubuntu-24.04-8core
+timeout-minutes: 60
+needs: changes
+if: ${{ matrix.condition || &#x27;true&#x27; }}
+strategy:
+  fail-fast: false
+  matrix:
+    include:
+    - job_name: Check version
+      command: make check-version
+    - job_name: Check scripts
+      command: make check-scripts
+    - job_name: Check that the 3rd-party license file is up to date
+      command: make check-licenses
+      condition: needs.changes.outputs.dependencies == &#x27;true&#x27;
+    - job_name: Check Cue docs
+      command: make check-docs
+      condition: needs.changes.outputs.cue == &#x27;true&#x27;
+    - job_name: Check Markdown
+      command: make check-markdown
+      condition: needs.changes.outputs.markdown == &#x27;true&#x27;
+    - job_name: Check Component Docs
+      command: make check-component-docs
+      condition: needs.changes.outputs.source == &#x27;true&#x27; || needs.changes.outputs.component_docs
+        == &#x27;</pre>
+<p class="note"><b>What to check:</b> The job or workflow has no explicit &#x27;permissions:&#x27; block, or grants broad permissions such as write-all. Mark REAL if permissions are missing or broad. <a href="https://docs.zizmor.sh/audits/#excessive-permissions" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q23" value="Y"> Real issue</label>
+<label><input type="radio" name="q23" value="N"> False alarm</label>
+<label><input type="radio" name="q23" value="?"> Can't tell</label></div><div class="card"><h3>#24 &nbsp; template-injection <span class="sev">(informational)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/dotnet/fsharp/pull/18578/files" target="_blank">dotnet/fsharp #18578</a> &nbsp; <b>Author:</b> Copilot<br>
+<b>File:</b> .github/workflows/commands.yml &nbsp; <b>Job:</b> run_command &nbsp; <b>Step:</b> name:Post command comment</p>
+<pre>name: Post command comment
+if: steps.fantomas.outcome == &#x27;success&#x27; || steps.xlf.outcome == &#x27;success&#x27; || steps.ilverify.outcome
+  == &#x27;success&#x27;
+uses: actions/github-script@v3
+with:
+  script: &quot;// Probably, there&#x27;s more universal way of getting outputs, but my gh-actions-fu\
+    \ is not that good.\nvar output = \&quot;\&quot;\nif (\&quot;${{steps.command-extractor.outputs.result}}\&quot;\
+    \ == &#x27;fantomas&#x27;) {\n  output = \&quot;${{steps.fantomas.outputs.result}}\&quot;\n} else\
+    \ if (\&quot;${{steps.command-extractor.outputs.result}}\&quot; == &#x27;xlf&#x27;) {\n  output =\
+    \ \&quot;${{steps.xlf.outputs.result}}\&quot;\n} else if (\&quot;${{steps.command-extractor.outputs.result}}\&quot;\
+    \ == &#x27;ilverify&#x27;) {\n  output = \&quot;${{steps.ilverify.outputs.result}}\&quot;\n}\nconst\
+    \ body = `Ran ${{ steps.command-extractor.outputs.result }}: https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${process.env.GITHUB_RUN_ID}\\\
+    n${</pre>
+<p class="note"><b>What to check:</b> A run script contains a ${{ ... }} expression built from data that an outsider can control (PR title, branch name, issue text, comment, and so on). Mark REAL if such an expression is inside a run: script. <a href="https://docs.zizmor.sh/audits/#template-injection" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q24" value="Y"> Real issue</label>
+<label><input type="radio" name="q24" value="N"> False alarm</label>
+<label><input type="radio" name="q24" value="?"> Can't tell</label></div><div class="card"><h3>#25 &nbsp; template-injection <span class="sev">(informational)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/sgb-io/fta/pull/245/files" target="_blank">sgb-io/fta #245</a> &nbsp; <b>Author:</b> Copilot<br>
+<b>File:</b> .github/workflows/release.yml &nbsp; <b>Job:</b> create_github_release &nbsp; <b>Step:</b> name:Extract changelog for version</p>
+<pre>name: Extract changelog for version
+id: get_changelog
+run: &quot;VERSION=\&quot;${{ steps.get_version.outputs.FTA_VERSION }}\&quot;\necho \&quot;Extracting\
+  \ changelog for version v$VERSION\&quot;\n\n# Extract changelog content for the specific\
+  \ version\nCHANGELOG_CONTENT=$(awk -v version=\&quot;v$VERSION\&quot; &#x27;\n  BEGIN { found=0;\
+  \ content=\&quot;\&quot; }\n  /^## / {\n    if (found) exit\n    # Remove any trailing carriage\
+  \ return and match exactly\n    line = $0\n    gsub(/\\r$/, \&quot;\&quot;, line)\n    if\
+  \ (line == \&quot;## \&quot; version) {\n      found=1\n      next\n    }\n  }\n  found &amp;&amp;\
+  \ /^## / { exit }\n  found { \n    if (content != \&quot;\&quot;) content = content \&quot;\\n\&quot;\
+  \n    content = content $0 \n  }\n  END { print content }\n&#x27; CHANGELOG.md)\n\n#\
+  \ If no changelog found, provide a default message\nif [ -z \&quot;$CHANGELOG_CONTENT\&quot;\
+  \ ]; then\n  CHANGELOG_CONTENT=\&quot;Release v$VERSION\n\nSee [CHANGELOG.md](./CHAN</pre>
+<p class="note"><b>What to check:</b> A run script contains a ${{ ... }} expression built from data that an outsider can control (PR title, branch name, issue text, comment, and so on). Mark REAL if such an expression is inside a run: script. <a href="https://docs.zizmor.sh/audits/#template-injection" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q25" value="Y"> Real issue</label>
+<label><input type="radio" name="q25" value="N"> False alarm</label>
+<label><input type="radio" name="q25" value="?"> Can't tell</label></div><div class="card"><h3>#26 &nbsp; excessive-permissions <span class="sev">(high)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/ltwlf/json-diff-ts/pull/301/files" target="_blank">ltwlf/json-diff-ts #301</a> &nbsp; <b>Author:</b> OpenAI_Codex<br>
+<b>File:</b> .github/workflows/npm.yml &nbsp; <b>Job:</b> (workflow level) &nbsp; <b>Step:</b> (none)</p>
+<pre>&#x27;on&#x27;:
+  workflow_dispatch: null
+permissions:
+  contents: write
+  id-token: write
+</pre>
+<p class="note"><b>What to check:</b> The job or workflow has no explicit &#x27;permissions:&#x27; block, or grants broad permissions such as write-all. Mark REAL if permissions are missing or broad. <a href="https://docs.zizmor.sh/audits/#excessive-permissions" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q26" value="Y"> Real issue</label>
+<label><input type="radio" name="q26" value="N"> False alarm</label>
+<label><input type="radio" name="q26" value="?"> Can't tell</label></div><div class="card"><h3>#27 &nbsp; unpinned-uses <span class="sev">(high)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/dotnet/aspire/pull/7568/files" target="_blank">dotnet/aspire #7568</a> &nbsp; <b>Author:</b> Human<br>
+<b>File:</b> .github/workflows/tests.yml &nbsp; <b>Job:</b> results &nbsp; <b>Step:</b> name:Test Summary</p>
+<pre>name: Test Summary
+uses: test-summary/action@v2
+with:
+  paths: testresults/**/*.trx
+if: always()
+</pre>
+<p class="note"><b>What to check:</b> The action is referenced by a tag or branch (for example @v4 or @main), not by a full 40-character commit hash. Mark REAL if the &#x27;uses&#x27; line has no 40-character hash. <a href="https://docs.zizmor.sh/audits/#unpinned-uses" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q27" value="Y"> Real issue</label>
+<label><input type="radio" name="q27" value="N"> False alarm</label>
+<label><input type="radio" name="q27" value="?"> Can't tell</label></div><div class="card"><h3>#28 &nbsp; artipacked <span class="sev">(medium)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/onyx-dot-app/onyx/pull/3727/files" target="_blank">onyx-dot-app/onyx #3727</a> &nbsp; <b>Author:</b> Devin<br>
+<b>File:</b> .github/workflows/pr-integration-tests.yml &nbsp; <b>Job:</b> multi-tenant-tests &nbsp; <b>Step:</b> name:Checkout code</p>
+<pre>name: Checkout code
+uses: actions/checkout@v4
+</pre>
+<p class="note"><b>What to check:</b> A checkout step does not set &#x27;persist-credentials: false&#x27;, so the repository token may stay on disk and leak through uploaded artifacts. Mark REAL if the checkout step has no persist-credentials: false. <a href="https://docs.zizmor.sh/audits/#artipacked" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q28" value="Y"> Real issue</label>
+<label><input type="radio" name="q28" value="N"> False alarm</label>
+<label><input type="radio" name="q28" value="?"> Can't tell</label></div><div class="card"><h3>#29 &nbsp; self-repository <span class="sev">(low)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/mlflow/mlflow/pull/15929/files" target="_blank">mlflow/mlflow #15929</a> &nbsp; <b>Author:</b> Copilot<br>
+<b>File:</b> .github/workflows/advice.yml &nbsp; <b>Job:</b> notify &nbsp; <b>Step:</b> uses:./.github/actions/github-script</p>
+<pre>uses: ./.github/actions/github-script
+with:
+  script: &quot;const script = require(\n  `${process.env.GITHUB_WORKSPACE}/.github/workflows/advice.js`\n\
+    );\nawait script({ context, github });\n&quot;
+</pre>
+<p class="note"><b>What to check:</b> See the zizmor documentation for this rule (link on the card). Mark REAL only if the described situation is really present. <a href="https://docs.zizmor.sh/audits/#self-repository" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q29" value="Y"> Real issue</label>
+<label><input type="radio" name="q29" value="N"> False alarm</label>
+<label><input type="radio" name="q29" value="?"> Can't tell</label></div><div class="card"><h3>#30 &nbsp; unpinned-uses <span class="sev">(high)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/ruvnet/claude-flow/pull/149/files" target="_blank">ruvnet/claude-flow #149</a> &nbsp; <b>Author:</b> Claude_Code<br>
+<b>File:</b> .github/workflows/ci.yml &nbsp; <b>Job:</b> build &nbsp; <b>Step:</b> name:Archive build artifacts</p>
+<pre>name: Archive build artifacts
+uses: actions/upload-artifact@v4
+with:
+  name: build-${{ matrix.os }}
+  path: dist/
+  retention-days: 90
+</pre>
+<p class="note"><b>What to check:</b> The action is referenced by a tag or branch (for example @v4 or @main), not by a full 40-character commit hash. Mark REAL if the &#x27;uses&#x27; line has no 40-character hash. <a href="https://docs.zizmor.sh/audits/#unpinned-uses" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q30" value="Y"> Real issue</label>
+<label><input type="radio" name="q30" value="N"> False alarm</label>
+<label><input type="radio" name="q30" value="?"> Can't tell</label></div><div class="card"><h3>#31 &nbsp; template-injection <span class="sev">(informational)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/elizaOS/eliza/pull/5534/files" target="_blank">elizaOS/eliza #5534</a> &nbsp; <b>Author:</b> Cursor<br>
+<b>File:</b> .github/workflows/daily-code-quality-analysis.yml &nbsp; <b>Job:</b> analyze-code-quality &nbsp; <b>Step:</b> name:Clean up temporary files</p>
+<pre>name: Clean up temporary files
+if: always()
+run: &quot;# Restore original knip.json if it was backed up\nif [ \&quot;${{ steps.knip-setup.outputs.had_backup\
+  \ }}\&quot; = \&quot;true\&quot; ]; then\n  echo \&quot;Restoring original knip.json from backup\&quot;\n\
+  \  if [ -f \&quot;knip.json.backup\&quot; ]; then\n    mv knip.json.backup knip.json\n   \
+  \ echo \&quot;Successfully restored original knip.json\&quot;\n  else\n    echo \&quot;Warning:\
+  \ Backup file not found, but backup was expected\&quot;\n  fi\nelif [ \&quot;${{ steps.knip-setup.outputs.using_existing_config\
+  \ }}\&quot; = \&quot;false\&quot; ]; then\n  echo \&quot;Removing temporary knip.json created by workflow\&quot;\
+  \n  rm -f knip.json\n  echo \&quot;Successfully removed temporary knip.json\&quot;\nelse\n\
+  \  echo \&quot;No cleanup needed - using existing configuration\&quot;\nfi\n\n# Final verification\n\
+  if [ -f \&quot;knip.config.ts\&quot; ]; then\n  echo \&quot;Final state: knip.config.ts exists\
+  \ (as expected)\&quot;\nelif [ </pre>
+<p class="note"><b>What to check:</b> A run script contains a ${{ ... }} expression built from data that an outsider can control (PR title, branch name, issue text, comment, and so on). Mark REAL if such an expression is inside a run: script. <a href="https://docs.zizmor.sh/audits/#template-injection" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q31" value="Y"> Real issue</label>
+<label><input type="radio" name="q31" value="N"> False alarm</label>
+<label><input type="radio" name="q31" value="?"> Can't tell</label></div><div class="card"><h3>#32 &nbsp; self-repository <span class="sev">(low)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/mlflow/mlflow/pull/15936/files" target="_blank">mlflow/mlflow #15936</a> &nbsp; <b>Author:</b> Copilot<br>
+<b>File:</b> .github/workflows/protos.yml &nbsp; <b>Job:</b> protos &nbsp; <b>Step:</b> uses:./.github/actions/checkout</p>
+<pre>uses: ./.github/actions/checkout
+with:
+  repository: ${{ github.event.inputs.repository }}
+  ref: ${{ github.event.inputs.ref }}
+</pre>
+<p class="note"><b>What to check:</b> See the zizmor documentation for this rule (link on the card). Mark REAL only if the described situation is really present. <a href="https://docs.zizmor.sh/audits/#self-repository" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q32" value="Y"> Real issue</label>
+<label><input type="radio" name="q32" value="N"> False alarm</label>
+<label><input type="radio" name="q32" value="?"> Can't tell</label></div><div class="card"><h3>#33 &nbsp; artipacked <span class="sev">(medium)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/567-labs/kura/pull/53/files" target="_blank">567-labs/kura #53</a> &nbsp; <b>Author:</b> Claude_Code<br>
+<b>File:</b> .github/workflows/ruff.yml &nbsp; <b>Job:</b> ruff &nbsp; <b>Step:</b> uses:actions/checkout</p>
+<pre>uses: actions/checkout@v4
+</pre>
+<p class="note"><b>What to check:</b> A checkout step does not set &#x27;persist-credentials: false&#x27;, so the repository token may stay on disk and leak through uploaded artifacts. Mark REAL if the checkout step has no persist-credentials: false. <a href="https://docs.zizmor.sh/audits/#artipacked" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q33" value="Y"> Real issue</label>
+<label><input type="radio" name="q33" value="N"> False alarm</label>
+<label><input type="radio" name="q33" value="?"> Can't tell</label></div><div class="card"><h3>#34 &nbsp; unpinned-uses <span class="sev">(high)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/514-labs/moose/pull/2532/files" target="_blank">514-labs/moose #2532</a> &nbsp; <b>Author:</b> Cursor<br>
+<b>File:</b> .github/workflows/test-framework-cli.yaml &nbsp; <b>Job:</b> test-py-moose-lib &nbsp; <b>Step:</b> name:Checkout</p>
+<pre>name: Checkout
+uses: actions/checkout@v4
+with:
+  repository: ${{ github.event.pull_request.head.repo.full_name }}
+  ref: ${{ github.event.pull_request.head.sha }}
+</pre>
+<p class="note"><b>What to check:</b> The action is referenced by a tag or branch (for example @v4 or @main), not by a full 40-character commit hash. Mark REAL if the &#x27;uses&#x27; line has no 40-character hash. <a href="https://docs.zizmor.sh/audits/#unpinned-uses" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q34" value="Y"> Real issue</label>
+<label><input type="radio" name="q34" value="N"> False alarm</label>
+<label><input type="radio" name="q34" value="?"> Can't tell</label></div><div class="card"><h3>#35 &nbsp; unpinned-uses <span class="sev">(high)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/onyx-dot-app/onyx/pull/3727/files" target="_blank">onyx-dot-app/onyx #3727</a> &nbsp; <b>Author:</b> Devin<br>
+<b>File:</b> .github/workflows/pr-integration-tests.yml &nbsp; <b>Job:</b> connector-tests &nbsp; <b>Step:</b> name:Download Docker images</p>
+<pre>name: Download Docker images
+uses: actions/download-artifact@v4
+with:
+  name: docker-images
+</pre>
+<p class="note"><b>What to check:</b> The action is referenced by a tag or branch (for example @v4 or @main), not by a full 40-character commit hash. Mark REAL if the &#x27;uses&#x27; line has no 40-character hash. <a href="https://docs.zizmor.sh/audits/#unpinned-uses" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q35" value="Y"> Real issue</label>
+<label><input type="radio" name="q35" value="N"> False alarm</label>
+<label><input type="radio" name="q35" value="?"> Can't tell</label></div><div class="card"><h3>#36 &nbsp; self-repository <span class="sev">(low)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/mlflow/mlflow/pull/15936/files" target="_blank">mlflow/mlflow #15936</a> &nbsp; <b>Author:</b> Copilot<br>
+<b>File:</b> .github/workflows/master.yml &nbsp; <b>Job:</b> models &nbsp; <b>Step:</b> uses:./.github/actions/checkout</p>
+<pre>uses: ./.github/actions/checkout
+</pre>
+<p class="note"><b>What to check:</b> See the zizmor documentation for this rule (link on the card). Mark REAL only if the described situation is really present. <a href="https://docs.zizmor.sh/audits/#self-repository" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q36" value="Y"> Real issue</label>
+<label><input type="radio" name="q36" value="N"> False alarm</label>
+<label><input type="radio" name="q36" value="?"> Can't tell</label></div><div class="card"><h3>#37 &nbsp; self-repository <span class="sev">(low)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/MontrealAI/AGI-Alpha-Agent-v0/pull/3761/files" target="_blank">MontrealAI/AGI-Alpha-Agent-v0 #3761</a> &nbsp; <b>Author:</b> OpenAI_Codex<br>
+<b>File:</b> .github/workflows/ci.yml &nbsp; <b>Job:</b> docs-check &nbsp; <b>Step:</b> uses:./.github/actions/setup-insight-assets</p>
+<pre>uses: ./.github/actions/setup-insight-assets
+</pre>
+<p class="note"><b>What to check:</b> See the zizmor documentation for this rule (link on the card). Mark REAL only if the described situation is really present. <a href="https://docs.zizmor.sh/audits/#self-repository" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q37" value="Y"> Real issue</label>
+<label><input type="radio" name="q37" value="N"> False alarm</label>
+<label><input type="radio" name="q37" value="?"> Can't tell</label></div><div class="card"><h3>#38 &nbsp; excessive-permissions <span class="sev">(medium)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/mvdicarlo/postybirb/pull/380/files" target="_blank">mvdicarlo/postybirb #380</a> &nbsp; <b>Author:</b> Copilot<br>
+<b>File:</b> .github/workflows/build.yml &nbsp; <b>Job:</b> (workflow level) &nbsp; <b>Step:</b> (none)</p>
+<pre>&#x27;on&#x27;:
+  push:
+    tags:
+    - v*
+  workflow_dispatch: null
+</pre>
+<p class="note"><b>What to check:</b> The job or workflow has no explicit &#x27;permissions:&#x27; block, or grants broad permissions such as write-all. Mark REAL if permissions are missing or broad. <a href="https://docs.zizmor.sh/audits/#excessive-permissions" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q38" value="Y"> Real issue</label>
+<label><input type="radio" name="q38" value="N"> False alarm</label>
+<label><input type="radio" name="q38" value="?"> Can't tell</label></div><div class="card"><h3>#39 &nbsp; self-repository <span class="sev">(low)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/sandrohanea/whisper.net/pull/402/files" target="_blank">sandrohanea/whisper.net #402</a> &nbsp; <b>Author:</b> OpenAI_Codex<br>
+<b>File:</b> .github/workflows/release.yml &nbsp; <b>Job:</b> ios &nbsp; <b>Step:</b> (none)</p>
+<pre>uses: ./.github/workflows/ios-native-build.yml
+</pre>
+<p class="note"><b>What to check:</b> See the zizmor documentation for this rule (link on the card). Mark REAL only if the described situation is really present. <a href="https://docs.zizmor.sh/audits/#self-repository" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q39" value="Y"> Real issue</label>
+<label><input type="radio" name="q39" value="N"> False alarm</label>
+<label><input type="radio" name="q39" value="?"> Can't tell</label></div><div class="card"><h3>#40 &nbsp; unpinned-uses <span class="sev">(high)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/deadlydog/PowerShell.tiPS/pull/131/files" target="_blank">deadlydog/PowerShell.tiPS #131</a> &nbsp; <b>Author:</b> Copilot<br>
+<b>File:</b> .github/workflows/update-readme-contributors.yml &nbsp; <b>Job:</b> update-contributors &nbsp; <b>Step:</b> name:Create Pull Request if README was updated</p>
+<pre>name: Create Pull Request if README was updated
+if: steps.update-readme.outputs.result == &#x27;true&#x27;
+uses: peter-evans/create-pull-request@v5
+with:
+  token: ${{ secrets.GITHUB_TOKEN }}
+  commit-message: &#x27;docs: update contributors in README [skip ci]&#x27;
+  title: &#x27;docs: Update contributors in README&#x27;
+  body: &#x27;This PR updates the README.md file with the latest contributors to the project.
+
+
+    *This is an automated PR created by the update-readme-contributors workflow.*
+
+    &#x27;
+  branch: auto-update-readme-contributors
+  branch-suffix: timestamp
+  delete-branch: true
+  base: main
+</pre>
+<p class="note"><b>What to check:</b> The action is referenced by a tag or branch (for example @v4 or @main), not by a full 40-character commit hash. Mark REAL if the &#x27;uses&#x27; line has no 40-character hash. <a href="https://docs.zizmor.sh/audits/#unpinned-uses" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q40" value="Y"> Real issue</label>
+<label><input type="radio" name="q40" value="N"> False alarm</label>
+<label><input type="radio" name="q40" value="?"> Can't tell</label></div><div class="card"><h3>#41 &nbsp; self-repository <span class="sev">(low)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/mlflow/mlflow/pull/15936/files" target="_blank">mlflow/mlflow #15936</a> &nbsp; <b>Author:</b> Copilot<br>
+<b>File:</b> .github/workflows/protect.yml &nbsp; <b>Job:</b> protect &nbsp; <b>Step:</b> uses:./.github/actions/checkout</p>
+<pre>uses: ./.github/actions/checkout
+with:
+  sparse-checkout: &#x27;.github
+
+    &#x27;
+</pre>
+<p class="note"><b>What to check:</b> See the zizmor documentation for this rule (link on the card). Mark REAL only if the described situation is really present. <a href="https://docs.zizmor.sh/audits/#self-repository" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q41" value="Y"> Real issue</label>
+<label><input type="radio" name="q41" value="N"> False alarm</label>
+<label><input type="radio" name="q41" value="?"> Can't tell</label></div><div class="card"><h3>#42 &nbsp; artipacked <span class="sev">(medium)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/langfuse/langfuse-docs/pull/1542/files" target="_blank">langfuse/langfuse-docs #1542</a> &nbsp; <b>Author:</b> OpenAI_Codex<br>
+<b>File:</b> .github/workflows/ci.yml &nbsp; <b>Job:</b> check_title_case &nbsp; <b>Step:</b> name:Checkout code</p>
+<pre>name: Checkout code
+uses: actions/checkout@v4
+</pre>
+<p class="note"><b>What to check:</b> A checkout step does not set &#x27;persist-credentials: false&#x27;, so the repository token may stay on disk and leak through uploaded artifacts. Mark REAL if the checkout step has no persist-credentials: false. <a href="https://docs.zizmor.sh/audits/#artipacked" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q42" value="Y"> Real issue</label>
+<label><input type="radio" name="q42" value="N"> False alarm</label>
+<label><input type="radio" name="q42" value="?"> Can't tell</label></div><div class="card"><h3>#43 &nbsp; excessive-permissions <span class="sev">(medium)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/camunda/camunda/pull/34581/files" target="_blank">camunda/camunda #34581</a> &nbsp; <b>Author:</b> Copilot<br>
+<b>File:</b> .github/workflows/camunda-platform-release.yml &nbsp; <b>Job:</b> camunda-docker &nbsp; <b>Step:</b> (none)</p>
+<pre>needs: release
+name: Camunda Docker Image Release
+runs-on: ubuntu-latest
+timeout-minutes: 15
+services:
+  registry:
+    image: registry:3
+    ports:
+    - 5000:5000
+env:
+  PLATFORMS: linux/amd64,linux/arm64
+  LOCAL_DOCKER_IMAGE: localhost:5000/camunda/camunda
+  DOCKER_IMAGE: camunda/camunda
+</pre>
+<p class="note"><b>What to check:</b> The job or workflow has no explicit &#x27;permissions:&#x27; block, or grants broad permissions such as write-all. Mark REAL if permissions are missing or broad. <a href="https://docs.zizmor.sh/audits/#excessive-permissions" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q43" value="Y"> Real issue</label>
+<label><input type="radio" name="q43" value="N"> False alarm</label>
+<label><input type="radio" name="q43" value="?"> Can't tell</label></div><div class="card"><h3>#44 &nbsp; template-injection <span class="sev">(informational)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/lingodotdev/lingo.dev/pull/695/files" target="_blank">lingodotdev/lingo.dev #695</a> &nbsp; <b>Author:</b> Devin<br>
+<b>File:</b> .github/workflows/publish-php-sdk.yml &nbsp; <b>Job:</b> publish &nbsp; <b>Step:</b> name:Bump patch version</p>
+<pre>name: Bump patch version
+id: bump_version
+run: &quot;# Get current version\nCURRENT_VERSION=${{ steps.current_version.outputs.version\
+  \ }}\n\n# Use PHP to increment patch version instead of composer semver\nNEW_VERSION=$(php\
+  \ -r &#x27;\n  $version = \&quot;${{ steps.current_version.outputs.version }}\&quot;;\n  list($major,\
+  \ $minor, $patch) = explode(\&quot;.\&quot;, $version);\n  $patch++;\n  echo \&quot;$major.$minor.$patch\&quot;\
+  ;\n&#x27;)\n\necho \&quot;new_version=$NEW_VERSION\&quot; &gt;&gt; $GITHUB_OUTPUT\n\n# Update version\
+  \ in composer.json\nphp -r &#x27;\n$composerJson = json_decode(file_get_contents(\&quot;php/sdk/composer.json\&quot;\
+  ), true);\n$composerJson[\&quot;version\&quot;] = \&quot;${{ steps.bump_version.outputs.new_version\
+  \ }}\&quot;;\nfile_put_contents(\&quot;php/sdk/composer.json\&quot;, json_encode($composerJson,\
+  \ JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));\n&#x27;\n&quot;
+</pre>
+<p class="note"><b>What to check:</b> A run script contains a ${{ ... }} expression built from data that an outsider can control (PR title, branch name, issue text, comment, and so on). Mark REAL if such an expression is inside a run: script. <a href="https://docs.zizmor.sh/audits/#template-injection" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q44" value="Y"> Real issue</label>
+<label><input type="radio" name="q44" value="N"> False alarm</label>
+<label><input type="radio" name="q44" value="?"> Can't tell</label></div><div class="card"><h3>#45 &nbsp; excessive-permissions <span class="sev">(medium)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/ruvnet/claude-flow/pull/149/files" target="_blank">ruvnet/claude-flow #149</a> &nbsp; <b>Author:</b> Claude_Code<br>
+<b>File:</b> .github/workflows/ci.yml &nbsp; <b>Job:</b> (workflow level) &nbsp; <b>Step:</b> (none)</p>
+<pre>&#x27;on&#x27;:
+  push:
+    branches:
+    - main
+    - develop
+    - fix/**
+  pull_request:
+    branches:
+    - main
+  schedule:
+  - cron: 0 2 * * *
+</pre>
+<p class="note"><b>What to check:</b> The job or workflow has no explicit &#x27;permissions:&#x27; block, or grants broad permissions such as write-all. Mark REAL if permissions are missing or broad. <a href="https://docs.zizmor.sh/audits/#excessive-permissions" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q45" value="Y"> Real issue</label>
+<label><input type="radio" name="q45" value="N"> False alarm</label>
+<label><input type="radio" name="q45" value="?"> Can't tell</label></div><div class="card"><h3>#46 &nbsp; artipacked <span class="sev">(medium)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/MontrealAI/AGI-Alpha-Agent-v0/pull/3250/files" target="_blank">MontrealAI/AGI-Alpha-Agent-v0 #3250</a> &nbsp; <b>Author:</b> OpenAI_Codex<br>
+<b>File:</b> .github/workflows/ci.yml &nbsp; <b>Job:</b> deploy &nbsp; <b>Step:</b> uses:actions/checkout</p>
+<pre>uses: actions/checkout@v4
+</pre>
+<p class="note"><b>What to check:</b> A checkout step does not set &#x27;persist-credentials: false&#x27;, so the repository token may stay on disk and leak through uploaded artifacts. Mark REAL if the checkout step has no persist-credentials: false. <a href="https://docs.zizmor.sh/audits/#artipacked" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q46" value="Y"> Real issue</label>
+<label><input type="radio" name="q46" value="N"> False alarm</label>
+<label><input type="radio" name="q46" value="?"> Can't tell</label></div><div class="card"><h3>#47 &nbsp; unpinned-uses <span class="sev">(high)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/valkey-io/valkey-glide/pull/4471/files" target="_blank">valkey-io/valkey-glide #4471</a> &nbsp; <b>Author:</b> Copilot<br>
+<b>File:</b> .github/workflows/java.yml &nbsp; <b>Job:</b> test-java-container &nbsp; <b>Step:</b> name:Cache Gradle dependencies</p>
+<pre>name: Cache Gradle dependencies
+uses: actions/cache@v4
+with:
+  path: &#x27;~/.gradle/caches
+
+    ~/.gradle/wrapper
+
+    &#x27;
+  key: ${{ runner.os }}-gradle-container-${{ hashFiles(&#x27;java/**/*.gradle*&#x27;, &#x27;java/**/gradle-wrapper.properties&#x27;)
+    }}
+  restore-keys: &#x27;${{ runner.os }}-gradle-container-
+
+    ${{ runner.os }}-gradle-
+
+    &#x27;
+</pre>
+<p class="note"><b>What to check:</b> The action is referenced by a tag or branch (for example @v4 or @main), not by a full 40-character commit hash. Mark REAL if the &#x27;uses&#x27; line has no 40-character hash. <a href="https://docs.zizmor.sh/audits/#unpinned-uses" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q47" value="Y"> Real issue</label>
+<label><input type="radio" name="q47" value="N"> False alarm</label>
+<label><input type="radio" name="q47" value="?"> Can't tell</label></div><div class="card"><h3>#48 &nbsp; excessive-permissions <span class="sev">(medium)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/pdfme/pdfme/pull/766/files" target="_blank">pdfme/pdfme #766</a> &nbsp; <b>Author:</b> Devin<br>
+<b>File:</b> .github/workflows/publish-commit.yml &nbsp; <b>Job:</b> playground-test &nbsp; <b>Step:</b> (none)</p>
+<pre>runs-on: ubuntu-latest
+</pre>
+<p class="note"><b>What to check:</b> The job or workflow has no explicit &#x27;permissions:&#x27; block, or grants broad permissions such as write-all. Mark REAL if permissions are missing or broad. <a href="https://docs.zizmor.sh/audits/#excessive-permissions" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q48" value="Y"> Real issue</label>
+<label><input type="radio" name="q48" value="N"> False alarm</label>
+<label><input type="radio" name="q48" value="?"> Can't tell</label></div><div class="card"><h3>#49 &nbsp; unpinned-uses <span class="sev">(high)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/barter-rs/barter-rs/pull/169/files" target="_blank">barter-rs/barter-rs #169</a> &nbsp; <b>Author:</b> Human<br>
+<b>File:</b> .github/workflows/ci.yml &nbsp; <b>Job:</b> lints &nbsp; <b>Step:</b> name:Cache dependencies</p>
+<pre>name: Cache dependencies
+uses: Swatinem/rust-cache@v2
+</pre>
+<p class="note"><b>What to check:</b> The action is referenced by a tag or branch (for example @v4 or @main), not by a full 40-character commit hash. Mark REAL if the &#x27;uses&#x27; line has no 40-character hash. <a href="https://docs.zizmor.sh/audits/#unpinned-uses" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q49" value="Y"> Real issue</label>
+<label><input type="radio" name="q49" value="N"> False alarm</label>
+<label><input type="radio" name="q49" value="?"> Can't tell</label></div><div class="card"><h3>#50 &nbsp; self-repository <span class="sev">(low)</span></h3>
+<p><b>PR:</b> <a href="https://github.com/mlflow/mlflow/pull/15929/files" target="_blank">mlflow/mlflow #15929</a> &nbsp; <b>Author:</b> Copilot<br>
+<b>File:</b> .github/workflows/closing-pr.yml &nbsp; <b>Job:</b> closing-pr &nbsp; <b>Step:</b> uses:./.github/actions/github-script</p>
+<pre>uses: ./.github/actions/github-script
+with:
+  script: &quot;const script = require(\n  `${process.env.GITHUB_WORKSPACE}/.github/workflows/closing-pr.js`\n\
+    );\nawait script({ context, github });\n&quot;
+</pre>
+<p class="note"><b>What to check:</b> See the zizmor documentation for this rule (link on the card). Mark REAL only if the described situation is really present. <a href="https://docs.zizmor.sh/audits/#self-repository" target="_blank">rule documentation</a></p>
+<label><input type="radio" name="q50" value="Y"> Real issue</label>
+<label><input type="radio" name="q50" value="N"> False alarm</label>
+<label><input type="radio" name="q50" value="?"> Can't tell</label></div>
+<hr><button onclick="done()">Finish and copy my answers</button>
+<p>Answered: <span id="cnt">0</span> of 50</p>
+<textarea id="out" readonly></textarea>
+<script>
+var rules=["artipacked", "artipacked", "excessive-permissions", "self-repository", "template-injection", "excessive-permissions", "unpinned-uses", "excessive-permissions", "artipacked", "template-injection", "template-injection", "self-repository", "template-injection", "artipacked", "artipacked", "template-injection", "excessive-permissions", "self-repository", "unpinned-uses", "unpinned-uses", "template-injection", "artipacked", "excessive-permissions", "template-injection", "template-injection", "excessive-permissions", "unpinned-uses", "artipacked", "self-repository", "unpinned-uses", "template-injection", "self-repository", "artipacked", "unpinned-uses", "unpinned-uses", "self-repository", "self-repository", "excessive-permissions", "self-repository", "unpinned-uses", "self-repository", "artipacked", "excessive-permissions", "template-injection", "excessive-permissions", "artipacked", "unpinned-uses", "excessive-permissions", "unpinned-uses", "self-repository"];
+function done(){var s=[];var n=0;for(var i=1;i<=50;i++){var v=document.querySelector('input[name=q'+i+']:checked');s.push(i+':'+rules[i-1]+':'+(v?v.value:'-'));if(v)n++;}
+document.getElementById('cnt').innerText=n;var t=s.join('\n');var o=document.getElementById('out');o.value=t;o.select();
+try{document.execCommand('copy');}catch(e){}}
+document.addEventListener('change',function(){var n=0;for(var i=1;i<=50;i++){if(document.querySelector('input[name=q'+i+']:checked'))n++;}document.getElementById('cnt').innerText=n;});
+</script></body></html>
