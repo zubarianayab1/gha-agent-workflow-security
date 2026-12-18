@@ -55,5 +55,7 @@ R-6 result and audit files:
 - audit.html, audit_sample.json : the 50 audited findings
 - manual_audit_results_blind.txt : author's blind round
 - manual_audit_rater2.txt, manual_audit_rater3.txt : two independent peer raters (anonymised)
+  
+In ext_sample.csv and ext_results.csv, group = human means "not bot-like" (not verified as human), and group = bot means bot-like author
 
 Scanner versions: zizmor 1.33.1 (offline mode), actionlint 1.7.12, Checkov 3.4.12 (Python 3.12), Semgrep 1.189.0 with the registry rule set p/github-actions.
